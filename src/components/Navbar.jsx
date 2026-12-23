@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { navLinks } from "../constants";
-import { menu, close } from "../assets";
 import { useTheme } from "../context/ThemeContext";
 import { useHasExperience } from "../context/PortfolioContext";
 
@@ -36,10 +35,8 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`w-full flex items-center py-4 fixed top-0 z-50 transition-all duration-300 px-6 sm:px-16 ${
-        scrolled
-          ? "glass shadow-modal border-b border-primary/10"
-          : "bg-surface-base/70 backdrop-blur-md"
+      className={`glass w-full flex items-center py-4 fixed top-0 z-50 transition-all duration-300 px-6 sm:px-16 border-b ${
+        scrolled ? "shadow-modal border-primary/10" : "border-transparent"
       }`}
     >
       <div className="w-full flex items-center justify-between max-w-7xl mx-auto">
@@ -92,11 +89,11 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-card hover:bg-surface-floating border border-primary/10 text-text-secondary hover:text-primary text-[11px] font-mono transition-colors"
+            className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-card hover:bg-surface-floating border border-primary/10 text-text-secondary hover:text-primary text-xs font-mono transition-colors"
             aria-label="Open command palette"
           >
             <span>Jump</span>
-            <span className="opacity-60">⌘K</span>
+            <span>⌘K</span>
           </button>
 
           {/* Theme Toggle Button */}
@@ -118,12 +115,17 @@ const Navbar = () => {
           </button>
 
           <div className="md:hidden flex items-center">
-            <img
-              src={!toggle ? menu : close}
-              alt="menu"
-              className="w-6 h-6 object-contain cursor-pointer"
+            <button
+              type="button"
               onClick={() => setToggle(!toggle)}
-            />
+              className="p-2 -mr-2 text-text-primary"
+              aria-label={toggle ? "Close menu" : "Open menu"}
+              aria-expanded={toggle}
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={toggle ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"} />
+              </svg>
+            </button>
           </div>
         </div>
 

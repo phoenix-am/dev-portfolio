@@ -13,10 +13,10 @@ const ServiceList = ({ index, title, subtitle, icon }) => (
   >
     <div className="flex items-center justify-between max-w-7xl mx-auto">
       <div className="flex flex-col">
-        <span className="text-primary font-mono text-xs uppercase tracking-widest mb-1 opacity-50">
+        <span className="text-primary font-mono text-xs uppercase tracking-widest mb-1">
           0{index + 1} // {subtitle || "SPECIALIZATION"}
         </span>
-        <h3 className="text-display-lg sm:text-5xl font-heading font-bold text-text-primary group-hover:text-primary transition-colors">
+        <h3 className="text-3xl sm:text-5xl font-heading font-bold text-text-primary group-hover:text-primary transition-colors">
           {title}
         </h3>
       </div>
@@ -54,7 +54,7 @@ const About = () => {
 
         <motion.div
           variants={fadeIn("", "", 0.1, 1)}
-          className="mt-8 grid grid-cols-12 gap-8"
+          className="mt-8 grid grid-cols-12 gap-x-4 gap-y-8 lg:gap-x-8"
         >
           <div className="col-span-12 lg:col-span-7">
             <p className="text-xl sm:text-2xl text-text-secondary leading-relaxed font-body">
@@ -62,7 +62,7 @@ const About = () => {
             </p>
           </div>
           <div className="col-span-12 lg:col-span-5 flex flex-col justify-end">
-            <p className="text-sm font-mono text-primary/60 border-l border-primary/20 pl-6 mb-2">
+            <p className="text-sm font-mono text-primary border-l border-primary/20 pl-6 mb-2">
               {ethos}
             </p>
           </div>

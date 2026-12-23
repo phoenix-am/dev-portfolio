@@ -74,14 +74,14 @@ const ProjectDetail = () => {
 
         <div className="flex flex-wrap items-center gap-3 mb-6">
           {project.status && (
-            <span className="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest">
+            <span className="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest">
               {project.status}
             </span>
           )}
           {tags.map((tag, i) => (
             <span
               key={tag._id || tag.id || i}
-              className="bg-surface-card text-text-secondary px-4 py-1.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest"
+              className="bg-surface-card text-text-secondary px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest"
             >
               {tag.name || tag}
             </span>

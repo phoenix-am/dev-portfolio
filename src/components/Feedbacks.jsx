@@ -30,7 +30,7 @@ const FeedbackItem = ({ index, testimonial, name, designation, company, image })
         )}
         <div className="flex flex-col">
             <p className="text-text-primary font-heading font-bold text-lg">{name}</p>
-            <p className="text-primary font-mono text-[10px] uppercase tracking-[0.2em] font-bold opacity-60">
+            <p className="text-primary font-mono text-xs uppercase tracking-[0.2em] font-bold">
                 {designation} &nbsp;//&nbsp; {company}
             </p>
         </div>
@@ -50,7 +50,7 @@ const Feedbacks = () => {
           <h2 className={styles.sectionHeadText}>Social Proof.</h2>
         </motion.div>
 
-        <div className="mt-24 grid grid-cols-12 gap-8">
+        <div className="mt-24 grid grid-cols-12 gap-x-4 gap-y-8 lg:gap-x-8">
           {testimonials.map((testimonial, index) => (
             <FeedbackItem key={index} index={index} {...testimonial} />
           ))}

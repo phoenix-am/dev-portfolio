@@ -21,6 +21,12 @@ module.exports = {
           secondary: "var(--color-text-secondary)",
         }
       },
+      // Blue text needs a lighter shade in dark mode; blue buttons keep the deep one
+      textColor: {
+        primary: {
+          DEFAULT: "rgb(var(--color-primary-text) / <alpha-value>)",
+        },
+      },
       fontFamily: {
         heading: ["Space Grotesk", "sans-serif"],
         body: ["Inter", "sans-serif"],

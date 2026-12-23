@@ -27,7 +27,7 @@ const FeaturedBlogCard = ({ blog, readingTime = 5 }) => {
               onLoad={(e) => e.currentTarget.style.opacity = '1'}
             />
             <div className="absolute top-3 left-3">
-              <span className="bg-primary text-white text-[9px] uppercase font-mono font-bold px-3 py-1 rounded-full shadow-2xl tracking-widest">
+              <span className="bg-primary text-white text-xs uppercase font-mono font-bold px-3 py-1 rounded-full shadow-2xl tracking-widest">
                 FEATURED ARCHIVE
               </span>
             </div>
@@ -37,20 +37,20 @@ const FeaturedBlogCard = ({ blog, readingTime = 5 }) => {
           <div className="lg:w-2/5 p-6 sm:p-10 flex flex-col">
             <div className="flex flex-col h-full justify-center">
                 <div className="flex items-center gap-3 mb-2">
-                    <span className="text-primary font-mono text-[10px] uppercase tracking-[0.2em] font-bold">
+                    <span className="text-primary font-mono text-xs uppercase tracking-[0.2em] font-bold">
                         {new Date(blog.published_at || blog.createdAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}
                     </span>
                     <span className="w-1 h-1 rounded-full bg-primary/20" />
-                    <span className="text-text-secondary font-mono text-[10px] uppercase tracking-[0.2em]">
+                    <span className="text-text-secondary font-mono text-xs uppercase tracking-[0.2em]">
                         {readingTime} min read
                     </span>
                 </div>
                 
-                <h2 className="text-display-lg sm:text-5xl lg:text-6xl font-heading font-bold leading-[1.05] mb-4 text-text-primary group-hover:text-primary transition-colors tracking-tighter">
+                <h2 className="text-3xl sm:text-4xl xl:text-5xl font-heading font-bold leading-[1.05] mb-4 text-text-primary group-hover:text-primary transition-colors tracking-tighter">
                     {blog.title}
                 </h2>
                 
-                <p className="text-text-secondary text-lg font-body leading-tight mb-8 line-clamp-3 opacity-80">
+                <p className="text-text-secondary text-lg font-body leading-tight mb-8 line-clamp-3">
                     {blog.excerpt || "Dive deep into our latest featured exploration of technology, architecture, and innovative design systems..."}
                 </p>
 
@@ -61,12 +61,12 @@ const FeaturedBlogCard = ({ blog, readingTime = 5 }) => {
                         </div>
                         <div>
                             <p className="text-text-primary font-heading font-bold text-xs leading-none mb-1">{authorName}</p>
-                            <p className="text-primary font-mono text-[9px] uppercase tracking-widest font-bold opacity-60">Architect</p>
+                            <p className="text-primary font-mono text-xs uppercase tracking-widest font-bold">Architect</p>
                         </div>
                     </div>
 
                     <div className="flex items-center gap-2 text-primary font-heading font-bold uppercase tracking-[0.3em] group/btn">
-                        <span className="text-[10px]">ACCESS</span>
+                        <span className="text-xs">ACCESS</span>
                         <span className="text-xl group-hover:translate-x-3 transition-transform duration-300 transform-gpu">→</span>
                     </div>
                 </div>

@@ -45,7 +45,7 @@ const Tech = () => {
                 <p className="text-sm font-heading font-bold text-text-primary group-hover:text-primary transition-colors truncate">
                   {tech.name}
                 </p>
-                <p className="text-[10px] font-mono uppercase tracking-widest text-text-secondary/75 truncate">
+                <p className="text-xs font-mono uppercase tracking-widest text-text-secondary truncate">
                   {tech.category || "Core"}
                 </p>
               </div>

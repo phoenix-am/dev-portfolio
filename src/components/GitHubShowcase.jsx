@@ -113,7 +113,7 @@ const GitHubShowcase = () => {
               <p className="text-2xl sm:text-3xl font-heading font-bold text-text-primary">
                 {profile.public_repos}
               </p>
-              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-text-secondary">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-text-secondary">
                 Repos
               </p>
             </div>
@@ -121,7 +121,7 @@ const GitHubShowcase = () => {
               <p className="text-2xl sm:text-3xl font-heading font-bold text-text-primary">
                 {profile.followers}
               </p>
-              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-text-secondary">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-text-secondary">
                 Followers
               </p>
             </div>
@@ -129,7 +129,7 @@ const GitHubShowcase = () => {
               <p className="text-2xl sm:text-3xl font-heading font-bold text-primary">
                 {totalStars}
               </p>
-              <p className="text-[10px] font-mono uppercase tracking-[0.2em] text-text-secondary">
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-text-secondary">
                 Stars
               </p>
             </div>
@@ -187,7 +187,7 @@ const GitHubShowcase = () => {
                     {repo.topics.slice(0, 3).map((topic) => (
                       <span
                         key={topic}
-                        className="text-[10px] font-mono bg-primary/5 text-primary px-2.5 py-0.5 rounded-full"
+                        className="text-xs font-mono bg-primary/5 text-primary px-2.5 py-0.5 rounded-full"
                       >
                         #{topic}
                       </span>

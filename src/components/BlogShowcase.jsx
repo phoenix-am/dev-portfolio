@@ -18,15 +18,15 @@ const MagazineCard = ({ blog, isFeatured = false }) => (
       </div>
       <div className="flex-1">
         <div className="flex items-center gap-4 mb-3">
-          <span className="text-primary font-mono text-[10px] uppercase tracking-widest font-bold">
+          <span className="text-primary font-mono text-xs uppercase tracking-widest font-bold">
             {new Date(blog.published_at || blog.createdAt).toLocaleDateString()}
           </span>
           <span className="w-1 h-1 rounded-full bg-primary/20" />
-          <span className="text-text-secondary font-mono text-[10px] uppercase tracking-widest">
+          <span className="text-text-secondary font-mono text-xs uppercase tracking-widest">
             {blog.category?.name || 'Technical'}
           </span>
         </div>
-        <h3 className={`${isFeatured ? 'text-display-lg sm:text-6xl mb-6' : 'text-xl sm:text-2xl mb-3'} font-heading font-bold text-text-primary group-hover:text-primary transition-colors leading-tight`}>
+        <h3 className={`${isFeatured ? 'text-3xl sm:text-5xl mb-6' : 'text-xl sm:text-2xl mb-3'} font-heading font-bold text-text-primary group-hover:text-primary transition-colors leading-tight`}>
           {blog.title}
         </h3>
         <p className={`${isFeatured ? 'text-xl max-w-4xl' : 'text-base line-clamp-2'} text-text-secondary font-body leading-relaxed mb-6`}>
@@ -80,7 +80,7 @@ const BlogShowcase = () => {
           <h2 className={styles.sectionHeadText}>Technical Insights.</h2>
         </motion.div>
 
-        <div className="grid grid-cols-12 gap-12 lg:gap-20">
+        <div className="grid grid-cols-12 gap-x-4 gap-y-12 lg:gap-x-8 lg:gap-y-20">
           {/* Featured Article */}
           {featured && (
             <div className="col-span-12">

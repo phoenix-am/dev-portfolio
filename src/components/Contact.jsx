@@ -65,7 +65,7 @@ const Contact = () => {
       <div className="col-span-12 lg:col-span-10">
         <motion.div
           variants={slideIn("left", "tween", 0.2, 1)}
-          className="bg-surface-section p-10 sm:p-20 rounded-sm"
+          className="bg-surface-section p-6 sm:p-12 lg:p-20 rounded-sm"
         >
           <p className={styles.sectionSubText}>Collaboration</p>
           <h3 className={styles.sectionHeadText}>Initiate Contact.</h3>
@@ -75,9 +75,9 @@ const Contact = () => {
             onSubmit={handleSubmit}
             className="mt-20 flex flex-col gap-14"
           >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-14">
               <label className="flex flex-col gap-4 group">
-                <span className="text-primary font-mono text-[9px] uppercase tracking-[0.4em] font-black opacity-40 group-focus-within:opacity-100 transition-opacity">
+                <span className="text-primary font-mono text-xs uppercase tracking-[0.2em] font-black group-focus-within:opacity-100 transition-opacity">
                     01 // IDENTITY
                 </span>
                 <input
@@ -87,12 +87,12 @@ const Contact = () => {
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Full Name"
-                  className="bg-transparent py-4 px-0 placeholder:text-text-secondary/20 text-text-primary outline-none border-b border-primary/10 focus:border-primary transition-all font-body text-xl"
+                  className="bg-transparent py-4 px-0 placeholder:text-text-secondary text-text-primary outline-none border-b border-primary/10 focus:border-primary transition-all font-body text-xl"
                   autoComplete="off"
                 />
               </label>
               <label className="flex flex-col gap-4 group">
-                <span className="text-primary font-mono text-[9px] uppercase tracking-[0.4em] font-black opacity-40 group-focus-within:opacity-100 transition-opacity">
+                <span className="text-primary font-mono text-xs uppercase tracking-[0.2em] font-black group-focus-within:opacity-100 transition-opacity">
                     02 // ELECTRONIC MAIL
                 </span>
                 <input
@@ -102,13 +102,13 @@ const Contact = () => {
                   value={form.email}
                   onChange={handleChange}
                   placeholder="email@example.com"
-                  className="bg-transparent py-4 px-0 placeholder:text-text-secondary/20 text-text-primary outline-none border-b border-primary/10 focus:border-primary transition-all font-body text-xl"
+                  className="bg-transparent py-4 px-0 placeholder:text-text-secondary text-text-primary outline-none border-b border-primary/10 focus:border-primary transition-all font-body text-xl"
                   autoComplete="off"
                 />
               </label>
             </div>
             <label className="flex flex-col gap-4 group">
-              <span className="text-primary font-mono text-[9px] uppercase tracking-[0.4em] font-black opacity-40 group-focus-within:opacity-100 transition-opacity">
+              <span className="text-primary font-mono text-xs uppercase tracking-[0.2em] font-black group-focus-within:opacity-100 transition-opacity">
                 03 // BRIEFING
               </span>
               <textarea
@@ -118,14 +118,14 @@ const Contact = () => {
                 value={form.message}
                 onChange={handleChange}
                 placeholder="Details of the proposed engagement..."
-                className="bg-transparent py-4 px-0 placeholder:text-text-secondary/20 text-text-primary outline-none border-b border-primary/10 focus:border-primary transition-all font-body text-xl resize-none"
+                className="bg-transparent py-4 px-0 placeholder:text-text-secondary text-text-primary outline-none border-b border-primary/10 focus:border-primary transition-all font-body text-xl resize-none"
                 autoComplete="off"
               />
             </label>
 
             <div className="flex justify-start mt-8">
               <button
-                className="bg-primary text-white font-mono text-xs uppercase tracking-[0.4em] font-black py-6 px-16 rounded-sm hover:bg-primary/90 transition-all active:scale-[0.98] disabled:opacity-30"
+                className="bg-primary text-white font-mono text-xs uppercase tracking-[0.4em] font-black py-6 px-8 sm:px-16 rounded-sm hover:bg-primary/90 transition-all active:scale-[0.98] disabled:opacity-30"
                 type="submit"
                 disabled={loading}
               >
@@ -137,13 +137,13 @@ const Contact = () => {
 
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 gap-8 p-8 bg-surface-card/50 border border-primary/10 rounded-sm">
             <div>
-                <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-primary mb-2 font-bold">DIRECT CHANNEL</p>
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-primary mb-2 font-bold">DIRECT CHANNEL</p>
                 <p className="text-lg font-heading font-bold text-text-primary tracking-tight">
                   {portfolioData?.socials?.email || "Reach out via the form above"}
                 </p>
             </div>
             <div>
-                <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-primary mb-2 font-bold">AVAILABILITY</p>
+                <p className="text-xs font-mono uppercase tracking-[0.2em] text-primary mb-2 font-bold">AVAILABILITY</p>
                 <p className="text-lg font-heading font-bold text-text-primary tracking-tight">
                   {portfolioData?.hero?.statusText || "Open for select engineering engagements"}
                 </p>

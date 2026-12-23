@@ -234,25 +234,25 @@ const BlogDetail = () => {
       )}
 
       {/* ARTICLE HEADER */}
-      <header className="max-w-7xl mx-auto px-6 sm:px-16 pt-20 mb-20">
+      <header className="max-w-7xl mx-auto px-6 sm:px-16 pt-10 sm:pt-14 mb-14">
         <div className="asymmetric-grid">
             <div className="col-span-12 lg:col-span-10">
-                <Link to="/blogs" className="text-primary font-mono text-[10px] uppercase font-bold tracking-[0.4em] mb-12 block hover:opacity-70 transition-opacity">
+                <Link to="/blogs" className="text-primary font-mono text-xs uppercase font-bold tracking-[0.2em] mb-8 block hover:opacity-70 transition-opacity">
                     ← VOLUME 01 // ARCHIVE
                 </Link>
                 
-                <div className="flex items-center gap-4 mb-8">
-                    <span className="bg-primary text-white text-[10px] uppercase font-mono font-bold px-4 py-1.5 rounded-full tracking-widest shadow-xl">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-3 mb-6">
+                    <span className="bg-primary text-white text-xs uppercase font-mono font-bold px-4 py-1.5 rounded-full tracking-widest shadow-xl">
                         {(typeof blog.category === 'object' ? blog.category?.name : blog.category) || 'Technical'}
                     </span>
-                    <span className="text-text-secondary font-mono text-[10px] uppercase tracking-widest">
+                    <span className="text-text-secondary font-mono text-xs uppercase tracking-widest">
                         {new Date(blog.published_at || blog.createdAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })}
                     </span>
-                    <span className="w-1 h-1 rounded-full bg-primary/20" />
-                    <span className="text-text-secondary font-mono text-[10px] uppercase tracking-widest">{readingTime} min read</span>
+                    <span className="hidden sm:block w-1 h-1 rounded-full bg-primary/20" />
+                    <span className="text-text-secondary font-mono text-xs uppercase tracking-widest">{readingTime} min read</span>
                 </div>
 
-                <h1 className="text-display-lg sm:text-7xl lg:text-8xl font-heading font-bold text-text-primary leading-[1.05] tracking-tighter mb-12">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-bold text-text-primary leading-[1.1] tracking-tight mb-10">
                     {blog.title}
                 </h1>
 
@@ -263,7 +263,7 @@ const BlogDetail = () => {
                         </div>
                         <div>
                             <p className="text-text-primary font-heading font-bold text-base leading-none mb-1">{blog.author?.name || 'Anmol'}</p>
-                            <p className="text-primary font-mono text-[10px] uppercase tracking-widest font-bold opacity-40">Architect</p>
+                            <p className="text-primary font-mono text-xs uppercase tracking-widest font-bold">Architect</p>
                         </div>
                     </div>
 
@@ -301,7 +301,7 @@ const BlogDetail = () => {
 
       {/* CONTENT AREA */}
       <div className="max-w-7xl mx-auto px-6 sm:px-16 pb-32">
-        <div className="grid grid-cols-12 gap-12 lg:gap-20">
+        <div className="grid grid-cols-12 gap-x-4 gap-y-12 lg:gap-x-8">
           {/* Main Content Area */}
           <div className="col-span-12 lg:col-span-8">
             <motion.article 
@@ -312,9 +312,10 @@ const BlogDetail = () => {
               className="prose prose-xl prose-slate max-w-none 
                 prose-headings:text-text-primary prose-headings:font-heading prose-headings:font-bold prose-headings:tracking-tighter
                 prose-p:text-text-secondary prose-p:font-body prose-p:leading-relaxed prose-p:mb-10
+                prose-li:text-text-secondary prose-li:font-body prose-code:text-text-primary
                 prose-strong:text-text-primary prose-strong:font-bold
                 prose-a:text-primary prose-a:no-underline hover:prose-a:underline
-                prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-surface-section prose-blockquote:py-8 prose-blockquote:px-12 prose-blockquote:italic prose-blockquote:text-text-primary
+                prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-surface-section prose-blockquote:py-6 prose-blockquote:px-6 sm:prose-blockquote:py-8 sm:prose-blockquote:px-12 prose-blockquote:italic prose-blockquote:text-text-primary
                 prose-img:rounded-sm prose-img:shadow-modal
                 prose-pre:bg-surface-section prose-pre:text-primary"
             >
@@ -327,11 +328,11 @@ const BlogDetail = () => {
                      {blog.author?.name?.charAt(0) || 'A'}
                 </div>
                 <div className="flex-1">
-                    <p className="text-primary font-mono text-[10px] uppercase tracking-[0.4em] mb-4 font-bold opacity-40">The Architect</p>
+                    <p className="text-primary font-mono text-xs uppercase tracking-[0.2em] mb-4 font-bold">The Architect</p>
                     <h4 className="text-text-primary text-3xl font-heading font-bold mb-6 italic tracking-tight">
                         {blog.author?.name || 'Anmol'}
                     </h4>
-                    <p className="text-text-secondary text-lg leading-relaxed font-body opacity-80">
+                    <p className="text-text-secondary text-lg leading-relaxed font-body">
                         Focused on building high-performance web architectures and exploring the latest frontiers in UI design. 
                         Sharing insights on technology, design systems, and digital craftsmanship.
                     </p>
@@ -342,59 +343,59 @@ const BlogDetail = () => {
             <section className="mt-40">
                 <div className="flex items-center justify-between mb-16 border-b border-primary/10 pb-8">
                     <h3 className="text-text-primary text-4xl font-heading font-bold tracking-tight">Discussion.</h3>
-                    <span className="text-primary font-mono text-[10px] uppercase tracking-widest font-black">
+                    <span className="text-primary font-mono text-xs uppercase tracking-widest font-black">
                         {comments.length} Shared Insights
                     </span>
                 </div>
 
                 {/* Comment Form */}
-                <form onSubmit={handleCommentSubmit} className="mb-32 space-y-12 bg-surface-section p-10 sm:p-16 rounded-sm">
+                <form onSubmit={handleCommentSubmit} className="mb-32 space-y-12 bg-surface-section p-6 sm:p-12 rounded-sm">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                         <label className="flex flex-col gap-4">
-                            <span className="text-primary font-mono text-[10px] uppercase tracking-widest font-bold">Identity</span>
+                            <span className="text-primary font-mono text-xs uppercase tracking-widest font-bold">Identity</span>
                             <input
                                 type="text"
                                 required
                                 placeholder="Name"
                                 value={commentForm.name}
                                 onChange={(e) => setCommentForm({ ...commentForm, name: e.target.value })}
-                                className="bg-transparent border-b border-primary/20 py-4 text-text-primary focus:border-primary outline-none transition-all font-body text-xl placeholder:opacity-20"
+                                className="bg-transparent border-b border-primary/20 py-4 text-text-primary focus:border-primary outline-none transition-all font-body text-xl placeholder:text-text-secondary"
                             />
                         </label>
                         <label className="flex flex-col gap-4">
-                            <span className="text-primary font-mono text-[10px] uppercase tracking-widest font-bold">Reach</span>
+                            <span className="text-primary font-mono text-xs uppercase tracking-widest font-bold">Reach</span>
                             <input
                                 type="email"
                                 required
                                 placeholder="Email"
                                 value={commentForm.email}
                                 onChange={(e) => setCommentForm({ ...commentForm, email: e.target.value })}
-                                className="bg-transparent border-b border-primary/20 py-4 text-text-primary focus:border-primary outline-none transition-all font-body text-xl placeholder:opacity-20"
+                                className="bg-transparent border-b border-primary/20 py-4 text-text-primary focus:border-primary outline-none transition-all font-body text-xl placeholder:text-text-secondary"
                             />
                         </label>
                     </div>
                     <label className="flex flex-col gap-4">
-                        <span className="text-primary font-mono text-[10px] uppercase tracking-widest font-bold">Contribution</span>
+                        <span className="text-primary font-mono text-xs uppercase tracking-widest font-bold">Contribution</span>
                         <textarea
                             required
                             rows="1"
                             placeholder="Share an insight..."
                             value={commentForm.content}
                             onChange={(e) => setCommentForm({ ...commentForm, content: e.target.value })}
-                            className="bg-transparent border-b border-primary/20 py-4 text-text-primary focus:border-primary outline-none transition-all font-body text-xl resize-none placeholder:opacity-20"
+                            className="bg-transparent border-b border-primary/20 py-4 text-text-primary focus:border-primary outline-none transition-all font-body text-xl resize-none placeholder:text-text-secondary"
                         />
                     </label>
                     <div className="flex justify-end">
                         <button
                             type="submit"
                             disabled={submitting}
-                            className="bg-primary text-white font-heading font-bold py-5 px-16 rounded-sm transition-all hover:bg-primary/90 disabled:opacity-30 uppercase tracking-widest text-xs"
+                            className="bg-primary text-white font-heading font-bold py-5 px-8 sm:px-16 rounded-sm transition-all hover:bg-primary/90 disabled:opacity-30 uppercase tracking-widest text-xs"
                         >
                             {submitting ? 'Sending...' : 'Publish Insight'}
                         </button>
                     </div>
                     {submissionFeedback.show && (
-                        <p className={`text-center font-mono text-[10px] uppercase tracking-widest font-bold mt-8 ${submissionFeedback.isLive ? 'text-primary' : 'text-amber-600'}`}>
+                        <p className={`text-center font-mono text-xs uppercase tracking-widest font-bold mt-8 ${submissionFeedback.isLive ? 'text-primary' : 'text-amber-600'}`}>
                             {submissionFeedback.message}
                         </p>
                     )}
@@ -409,7 +410,7 @@ const BlogDetail = () => {
                                 </div>
                                 <div>
                                     <h4 className="text-text-primary font-heading font-bold text-lg">{comment.name}</h4>
-                                    <p className="text-primary/40 font-mono text-[9px] uppercase tracking-widest mt-0.5">
+                                    <p className="text-primary font-mono text-xs uppercase tracking-widest mt-0.5">
                                         {new Date(comment.createdAt).toLocaleDateString()}
                                     </p>
                                 </div>
@@ -420,7 +421,7 @@ const BlogDetail = () => {
                         </div>
                     ))}
                     {comments.length === 0 && (
-                        <div className="text-center py-20 border border-dashed border-primary/10 opacity-30">
+                        <div className="text-center py-20 border border-dashed border-primary/10">
                             <p className="text-primary font-mono text-xs uppercase tracking-widest font-bold">Architecture discussion is currently silent.</p>
                         </div>
                     )}
@@ -432,13 +433,13 @@ const BlogDetail = () => {
           <aside className="col-span-12 lg:col-span-4 lg:pl-12">
             <div className="sticky top-40 space-y-16">
                 <div>
-                    <h4 className="text-primary font-mono text-[10px] uppercase tracking-[0.4em] mb-10 font-black opacity-30">The Structure</h4>
+                    <h4 className="text-primary font-mono text-xs uppercase tracking-[0.2em] mb-10 font-black">The Structure</h4>
                     <nav className="space-y-6">
                         {headings.map((heading, i) => (
                             <button
                                 key={i}
                                 onClick={() => scrollToHeading(heading.id)}
-                                className={`block text-left text-sm font-heading font-bold transition-all hover:text-primary leading-tight ${heading.level === 1 ? 'ml-6 text-text-secondary opacity-50' : 'text-text-primary'}`}
+                                className={`block text-left text-sm font-heading font-bold transition-all hover:text-primary leading-tight ${heading.level === 1 ? 'ml-6 text-text-secondary' : 'text-text-primary'}`}
                             >
                                 {heading.text}
                             </button>
@@ -448,7 +449,7 @@ const BlogDetail = () => {
 
                 {relatedBlogs.length > 0 && (
                     <div>
-                        <h4 className="text-primary font-mono text-[10px] uppercase tracking-[0.4em] mb-10 font-black opacity-30">Related Archives</h4>
+                        <h4 className="text-primary font-mono text-xs uppercase tracking-[0.2em] mb-10 font-black">Related Archives</h4>
                         <div className="space-y-12">
                             {relatedBlogs.map((b) => (
                                 <Link key={b._id} to={`/blogs/${b.slug}`} className="group block">

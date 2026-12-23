@@ -99,14 +99,14 @@ const BlogList = () => {
             transition={{ duration: 0.8 }}
             className="col-span-12 lg:col-span-10"
           >
-            <span className="text-primary font-mono text-xs uppercase tracking-[0.5em] mb-12 block font-black opacity-40">
+            <span className="text-primary font-mono text-xs uppercase tracking-[0.5em] mb-12 block font-black">
               VOLUME 01 // SYSTEM ARCHITECTURE
             </span>
-            <h1 className="text-display-lg sm:text-8xl lg:text-9xl font-heading font-bold text-text-primary leading-[1.0] mb-12 tracking-tighter">
+            <h1 className="text-5xl sm:text-8xl lg:text-9xl font-heading font-bold text-text-primary leading-[1.0] mb-12 tracking-tighter">
               Engineering <br />
               <span className="text-primary">Journal.</span>
             </h1>
-            <p className="text-text-secondary text-2xl max-w-3xl leading-relaxed font-body opacity-80">
+            <p className="text-text-secondary text-2xl max-w-3xl leading-relaxed font-body">
               A premium technical publication focused on scalable architecture, 
               high-performance web standards, and the intersection of code and design. 
             </p>
@@ -124,7 +124,7 @@ const BlogList = () => {
                     exit={{ opacity: 0, y: -20 }}
                 >
                     <div className="flex items-center gap-12 mb-16 overflow-hidden">
-                    <h2 className="text-primary font-mono text-[10px] uppercase tracking-[0.4em] font-black shrink-0">Cover Insight</h2>
+                    <h2 className="text-primary font-mono text-xs uppercase tracking-[0.2em] font-black shrink-0">Cover Insight</h2>
                     <div className="h-[1px] w-full bg-primary/10" />
                     </div>
 
@@ -139,7 +139,7 @@ const BlogList = () => {
         <section ref={archiveRef} className="pb-32 scroll-mt-32">
           <div className="flex items-center gap-12 mb-20 overflow-hidden">
             <div>
-              <span className="text-primary/40 font-mono text-[9px] uppercase tracking-[0.4em] font-bold block mb-2">ARCHIVE</span>
+              <span className="text-primary font-mono text-xs uppercase tracking-[0.2em] font-bold block mb-2">ARCHIVE</span>
               <h2 className="text-text-primary font-heading font-bold text-4xl sm:text-5xl tracking-tight shrink-0 italic">
                 Full Catalog.
               </h2>

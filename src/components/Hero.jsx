@@ -20,7 +20,7 @@ const Hero = () => {
   const restHeadline = headlineParts.slice(1).join(" ");
 
   return (
-    <section className="relative w-full min-h-screen flex items-center overflow-hidden bg-editorial-gradient pt-24 pb-20">
+    <section className="relative w-full min-h-screen flex items-center overflow-hidden bg-editorial-gradient px-0 sm:px-0 pt-24 pb-20">
       {/* Architectural Grid & Ambient Glow */}
       <div className="absolute inset-0 bg-hero-grid pointer-events-none opacity-60" />
       <div className="absolute -bottom-32 -left-32 w-[32rem] h-[32rem] rounded-full bg-white/10 blur-3xl pointer-events-none" />
@@ -31,7 +31,7 @@ const Hero = () => {
       </div>
 
       <div className="max-w-7xl mx-auto w-full px-6 sm:px-16 z-10">
-        <div className="grid grid-cols-12 gap-10 items-end">
+        <div className="grid grid-cols-12 gap-x-4 gap-y-10 lg:gap-x-10 items-end">
           <div className="col-span-12 lg:col-span-8">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -40,12 +40,12 @@ const Hero = () => {
             >
               <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-md mb-8">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-white/90 font-mono text-[11px] uppercase tracking-[0.25em]">
+                <span className="text-white/90 font-mono text-xs uppercase tracking-[0.25em]">
                   {eyebrow}
                 </span>
               </div>
 
-              <h1 className="text-5xl sm:text-7xl lg:text-[5.25rem] font-heading font-bold text-white leading-[1.04] tracking-tight mb-8">
+              <h1 className="text-[2.5rem] sm:text-7xl lg:text-[5.25rem] font-heading font-bold text-white leading-[1.04] tracking-tight mb-8">
                 {firstWord} {restHeadline && <br />}
                 {restHeadline && <span className="text-white/85">{restHeadline}</span>}
               </h1>
@@ -57,7 +57,7 @@ const Hero = () => {
               <div className="flex flex-wrap gap-4 sm:gap-5 items-center">
                 <a
                   href="#work"
-                  className="bg-white text-primary font-heading font-bold text-sm uppercase tracking-[0.15em] py-4 px-9 rounded-sm shadow-lg hover:bg-surface-base hover:-translate-y-0.5 transition-all duration-200"
+                  className="bg-white text-[#0058be] font-heading font-bold text-sm uppercase tracking-[0.15em] py-4 px-9 rounded-sm shadow-lg hover:bg-surface-base hover:-translate-y-0.5 transition-all duration-200"
                 >
                   View Work →
                 </a>
@@ -91,14 +91,14 @@ const Hero = () => {
             >
               <div className="flex items-center justify-between mb-3">
                 <p className="text-xs font-mono text-sky-300 tracking-wider">{statusLabel}</p>
-                <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full">
+                <span className="text-xs font-mono uppercase tracking-widest text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-full">
                   Available
                 </span>
               </div>
               <p className="text-lg font-heading font-bold text-white leading-snug mb-4">
                 {statusText}
               </p>
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-white/60">
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/80">
                 <span>Press ⌘K to navigate</span>
                 <a href="#about" className="text-white/90 hover:text-sky-300 transition-colors">
                   Explore ↓

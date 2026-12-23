@@ -41,7 +41,7 @@ const ProjectCard = ({ index, project }) => {
                 type="button"
                 onClick={() => window.open(project.live_link, "_blank", "noopener,noreferrer")}
                 title="Live Demo"
-                className="bg-slate-950/70 backdrop-blur-md text-white px-3.5 py-2 rounded-full hover:bg-primary text-[11px] font-mono font-bold uppercase tracking-wider transition-colors"
+                className="bg-slate-950/70 backdrop-blur-md text-white px-3.5 py-2 rounded-full hover:bg-primary text-xs font-mono font-bold uppercase tracking-wider transition-colors"
               >
                 Live ↗
               </button>
@@ -59,7 +59,7 @@ const ProjectCard = ({ index, project }) => {
           </div>
 
           {project.category && (
-            <span className="absolute bottom-4 left-5 text-[10px] font-mono uppercase tracking-[0.2em] text-white/90 bg-slate-950/60 backdrop-blur-md px-3 py-1 rounded-full">
+            <span className="absolute bottom-4 left-5 text-xs font-mono uppercase tracking-[0.2em] text-white/90 bg-slate-950/60 backdrop-blur-md px-3 py-1 rounded-full">
               {project.category}
             </span>
           )}
@@ -68,12 +68,12 @@ const ProjectCard = ({ index, project }) => {
         <div className="p-8 sm:p-10 flex flex-col flex-1">
           <div className="flex flex-wrap items-center gap-2 mb-5">
             {project.status && (
-              <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest leading-none">
+              <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest leading-none">
                 {project.status}
               </span>
             )}
             {project.is_featured && (
-              <span className="bg-amber-500/15 text-amber-600 dark:text-amber-300 px-3 py-1 rounded-full text-[10px] font-mono font-bold uppercase tracking-widest leading-none">
+              <span className="bg-amber-500/15 text-amber-600 dark:text-amber-300 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest leading-none">
                 Featured
               </span>
             )}
@@ -89,7 +89,7 @@ const ProjectCard = ({ index, project }) => {
           </p>
 
           <div className="mt-auto pt-6 border-t border-primary/10 flex items-center justify-between">
-            <span className="text-xs font-mono text-text-secondary/70 uppercase tracking-[0.2em]">
+            <span className="text-xs font-mono text-text-secondary uppercase tracking-[0.2em]">
               {formattedDate}
             </span>
             <span className="text-primary text-xs font-heading font-bold uppercase tracking-[0.15em] flex items-center gap-2">
@@ -182,7 +182,7 @@ const Works = () => {
           )}
         </div>
 
-        <div className="mt-16 grid grid-cols-12 gap-8 lg:gap-10">
+        <div className="mt-16 grid grid-cols-12 gap-x-4 gap-y-8 lg:gap-10">
           {filteredProjects.map((project, index) => (
             <ProjectCard key={project._id || project.id || index} index={index} project={project} />
           ))}

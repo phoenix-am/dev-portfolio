@@ -11,6 +11,7 @@
   --color-card: #e7eeff;
   --color-floating: #d8e3fb;
   --color-text-primary: #111c2d;
+  --color-primary-text: 0 88 190;
   --color-text-secondary: #475569;
 }
 
@@ -20,6 +21,7 @@
   --color-card: #1F2937;
   --color-floating: rgba(249, 249, 255, 0.1);
   --color-text-primary: #f9f9ff;
+  --color-primary-text: 122 174 255;
   --color-text-secondary: #94a3b8;
 }
 
@@ -44,13 +46,13 @@
 
 /* Glassmorphism utility */
 .glass {
-  background: rgba(var(--color-base-rgb), 0.8);
+  background: rgba(var(--color-base-rgb), 0.9);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .dark .glass {
-  background: rgba(11, 15, 25, 0.8);
+  background: rgba(11, 15, 25, 0.9);
 }
 
 /* Gradient Utility */
@@ -70,8 +72,15 @@
 /* Asymmetry & Grid Rules */
 .asymmetric-grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* 11 gaps have to fit on a phone, so they only widen on large screens */
+  gap: 2rem 1rem;
+}
+
+@media (min-width: 1024px) {
+  .asymmetric-grid {
+    column-gap: 2rem;
+  }
 }
 
 /* Custom Scrollbar */

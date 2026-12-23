@@ -43,7 +43,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="group px-4 py-2 text-[11px] font-mono uppercase tracking-[0.3em] text-text-secondary hover:text-primary disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-200"
+        className="group px-4 py-2 text-xs font-mono uppercase tracking-[0.2em] text-text-secondary hover:text-primary disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-200"
       >
          <span className="inline-block transition-transform group-hover:-translate-x-1">←</span> Prev
       </button>
@@ -53,7 +53,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
         {pageNumbers.map((page, index) => {
           if (page === '...') {
             return (
-              <span key={`ellipsis-${index}`} className="px-3 text-text-secondary/40 font-mono text-sm select-none">
+              <span key={`ellipsis-${index}`} className="px-3 text-text-secondary font-mono text-sm select-none">
                 ...
               </span>
             );
@@ -88,7 +88,7 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="group px-4 py-2 text-[11px] font-mono uppercase tracking-[0.3em] text-text-secondary hover:text-primary disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-200"
+        className="group px-4 py-2 text-xs font-mono uppercase tracking-[0.2em] text-text-secondary hover:text-primary disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-200"
       >
         Next <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
       </button>

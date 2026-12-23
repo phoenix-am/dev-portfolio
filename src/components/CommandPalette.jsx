@@ -92,7 +92,7 @@ const CommandPalette = () => {
               className="w-full text-left px-4 py-3 rounded-sm hover:bg-surface-card text-text-primary text-sm font-body flex items-center justify-between transition-colors"
             >
               <span>{action.label}</span>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-primary/70">
+              <span className="text-xs font-mono uppercase tracking-widest text-primary">
                 {action.type}
               </span>
             </button>

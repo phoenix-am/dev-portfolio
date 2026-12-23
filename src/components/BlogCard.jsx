@@ -26,7 +26,7 @@ const BlogCard = ({ index, blog, readingTime = 5, featured = false }) => {
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute top-2 left-2">
-                        <span className="bg-primary text-white text-[9px] uppercase font-mono font-bold px-3 py-1 rounded-full tracking-widest shadow-2xl">
+                        <span className="bg-primary text-white text-xs uppercase font-mono font-bold px-3 py-1 rounded-full tracking-widest shadow-2xl">
                            {(typeof blog.category === 'object' ? blog.category?.name : blog.category) || 'Technical'}
                         </span>
                     </div>
@@ -36,11 +36,11 @@ const BlogCard = ({ index, blog, readingTime = 5, featured = false }) => {
                 <div className={`flex flex-col flex-1 p-6 ${featured ? 'lg:justify-center lg:p-8' : ''}`}>
                     <div className="flex flex-col h-full">
                         <div className="flex items-center gap-3 mb-2">
-                            <span className="text-primary font-mono text-[10px] uppercase tracking-[0.2em] font-bold">
+                            <span className="text-primary font-mono text-xs uppercase tracking-[0.2em] font-bold">
                                 {new Date(blog.published_at || blog.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
                             </span>
                             <span className="w-1 h-1 rounded-full bg-primary/20" />
-                            <span className="text-text-secondary font-mono text-[10px] uppercase tracking-[0.2em]">
+                            <span className="text-text-secondary font-mono text-xs uppercase tracking-[0.2em]">
                                 {readingTime} min
                             </span>
                         </div>
@@ -49,7 +49,7 @@ const BlogCard = ({ index, blog, readingTime = 5, featured = false }) => {
                             {blog.title}
                         </h3>
                         
-                        <p className={`text-text-secondary font-body leading-tight mb-4 line-clamp-2 opacity-80 ${featured ? 'text-lg' : 'text-base'}`}>
+                        <p className={`text-text-secondary font-body leading-tight mb-4 line-clamp-2 ${featured ? 'text-lg' : 'text-base'}`}>
                             {blog.excerpt || "Analyzing system architectures and editorial design systems for high-performance applications."}
                         </p>
                         
@@ -59,11 +59,11 @@ const BlogCard = ({ index, blog, readingTime = 5, featured = false }) => {
                                     {authorName.charAt(0).toUpperCase()}
                                 </div>
                                 <div>
-                                    <p className="text-text-primary text-[10px] font-bold font-heading leading-tight">{authorName}</p>
-                                    <p className="text-primary/60 font-mono text-[8px] uppercase tracking-widest font-bold">Architect</p>
+                                    <p className="text-text-primary text-xs font-bold font-heading leading-tight">{authorName}</p>
+                                    <p className="text-primary font-mono text-xs uppercase tracking-widest font-bold">Architect</p>
                                 </div>
                             </div>
-                            <span className="text-primary text-[9px] font-bold font-heading uppercase tracking-[0.2em] flex items-center gap-2 group-hover:gap-4 transition-all">
+                            <span className="text-primary text-xs font-bold font-heading uppercase tracking-[0.2em] flex items-center gap-2 group-hover:gap-4 transition-all">
                                 READ <span>→</span>
                             </span>
                         </div>
