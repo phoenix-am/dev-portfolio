@@ -17,7 +17,7 @@ An editorial, CMS-powered developer portfolio built with **React**, **Vite**, **
 
 ## ✨ Highlights
 
-- **CMS-Hydrated Content (`PortfolioContext`)** — Hero status, bio, experience timeline, testimonials, social links, and contact availability sync dynamically from the backend CMS (`portfolio-backend`), with graceful static fallbacks.
+- **CMS-Hydrated Content (`PortfolioContext`)** — Hero status, bio, experience timeline, testimonials, social links, and contact availability sync dynamically from the backend CMS (`portfolio-backend`), with graceful static fallbacks. Experience and testimonials stay hidden until real entries exist in the CMS.
 - **Interactive `⌘K` Command Palette** — Instant keyboard navigation across sections, pages, and external links.
 - **Filterable Project Archive & Case Studies** — Category filters, archive status handling, and dedicated `/projects/:id` detail pages.
 - **Live GitHub Showcase** — Displays connected GitHub profile stats and featured repositories fetched via backend caching.

@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { fadeIn, textVariant } from "../utils/motions";
-import { testimonials as defaultTestimonials } from "../constants";
 import { usePortfolioData } from "../context/PortfolioContext";
 
 const FeedbackItem = ({ index, testimonial, name, designation, company, image }) => (
@@ -41,8 +40,7 @@ const FeedbackItem = ({ index, testimonial, name, designation, company, image })
 
 const Feedbacks = () => {
   const portfolioData = usePortfolioData();
-  const testimonials =
-    portfolioData?.testimonials?.length > 0 ? portfolioData.testimonials : defaultTestimonials;
+  const testimonials = portfolioData?.testimonials ?? [];
 
   return (
     <div className="asymmetric-grid">

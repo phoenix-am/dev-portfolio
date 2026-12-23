@@ -1,7 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { styles } from "../styles";
-import { experiences as defaultExperiences } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { textVariant, fadeIn } from "../utils/motions";
 import { usePortfolioData } from "../context/PortfolioContext";
@@ -46,8 +45,7 @@ const ExperienceItem = ({ experience, index }) => (
 
 const Experience = () => {
   const portfolioData = usePortfolioData();
-  const experiences =
-    portfolioData?.experiences?.length > 0 ? portfolioData.experiences : defaultExperiences;
+  const experiences = portfolioData?.experiences ?? [];
 
   return (
     <div className="asymmetric-grid">

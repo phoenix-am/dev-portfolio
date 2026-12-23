@@ -17,9 +17,13 @@ import CommandPalette from "./components/CommandPalette";
 import BlogList from "./pages/BlogList";
 import BlogDetail from "./pages/BlogDetail";
 import ProjectDetail from "./pages/ProjectDetail";
-import { PortfolioProvider } from "./context/PortfolioContext";
+import { PortfolioProvider, useHasExperience, usePortfolioData } from "./context/PortfolioContext";
 
-const LandingPage = () => (
+const LandingPage = () => {
+  const hasExperience = useHasExperience();
+  const hasTestimonials = usePortfolioData()?.testimonials?.length > 0;
+
+  return (
   <>
     <Helmet>
       <title>Anmol Portfolio | The Technical Editor // Software Architect</title>
@@ -37,9 +41,11 @@ const LandingPage = () => (
       <About />
     </div>
 
-    <div className="bg-surface-section">
-      <Experience />
-    </div>
+    {hasExperience && (
+      <div className="bg-surface-section">
+        <Experience />
+      </div>
+    )}
     
     <div className="bg-surface-base">
       <Tech />
@@ -57,15 +63,18 @@ const LandingPage = () => (
       <BlogShowcase />
     </div>
 
-    <div className="bg-surface-base">
-      <Feedbacks />
-    </div>
+    {hasTestimonials && (
+      <div className="bg-surface-base">
+        <Feedbacks />
+      </div>
+    )}
 
     <div className='bg-surface-section relative z-0'>
       <Contact />
     </div>
   </>
-);
+  );
+};
 
 const NotFound = () => (
   <div className="min-h-[70vh] flex flex-col items-center justify-center gap-6 px-6 text-center pt-24">

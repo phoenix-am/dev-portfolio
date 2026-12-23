@@ -27,3 +27,5 @@ export const PortfolioProvider = ({ children }) => {
 };
 
 export const usePortfolioData = () => useContext(PortfolioContext);
+
+export const useHasExperience = () => usePortfolioData()?.experiences?.length > 0;

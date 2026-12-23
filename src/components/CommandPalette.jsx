@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
+import { useHasExperience } from "../context/PortfolioContext";
 
 const ACTIONS = [
   { label: "Home / Top", type: "route", target: "/" },
@@ -17,6 +18,7 @@ const CommandPalette = () => {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
   const { toggleTheme } = useTheme();
+  const hasExperience = useHasExperience();
 
   useEffect(() => {
     const handler = (e) => {
@@ -37,10 +39,11 @@ const CommandPalette = () => {
   }, []);
 
   const filtered = useMemo(() => {
-    if (!query.trim()) return ACTIONS;
+    const actions = ACTIONS.filter((a) => a.target !== "/#experience" || hasExperience);
+    if (!query.trim()) return actions;
     const q = query.toLowerCase();
-    return ACTIONS.filter((a) => a.label.toLowerCase().includes(q));
-  }, [query]);
+    return actions.filter((a) => a.label.toLowerCase().includes(q));
+  }, [query, hasExperience]);
 
   const execute = (action) => {
     setOpen(false);

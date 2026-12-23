@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { navLinks } from "../constants";
 import { menu, close } from "../assets";
 import { useTheme } from "../context/ThemeContext";
+import { useHasExperience } from "../context/PortfolioContext";
 
 const Navbar = () => {
   const [active, setActive] = useState("");
@@ -11,6 +12,8 @@ const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
+  const hasExperience = useHasExperience();
+  const visibleLinks = navLinks.filter((link) => link.id !== "experience" || hasExperience);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -55,7 +58,7 @@ const Navbar = () => {
 
         <div className="flex items-center gap-5 sm:gap-7">
           <ul className="list-none hidden md:flex flex-row gap-8">
-            {navLinks.map((link) => (
+            {visibleLinks.map((link) => (
               <li key={link.id}>
                 <button
                   type="button"
@@ -131,7 +134,7 @@ const Navbar = () => {
           } p-8 bg-surface-base border border-primary/10 fixed top-20 right-6 left-6 z-40 rounded-xl shadow-modal md:hidden transition-all`}
         >
           <ul className="list-none flex flex-col items-center gap-5 w-full">
-            {navLinks.map((link) => (
+            {visibleLinks.map((link) => (
               <li key={link.id}>
                 <button
                   type="button"
