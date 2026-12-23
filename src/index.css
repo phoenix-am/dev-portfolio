@@ -13,6 +13,8 @@
   --color-text-primary: #111c2d;
   --color-primary-text: 0 88 190;
   --color-text-secondary: #475569;
+  --color-bone: #cddaf3;
+  --color-shine: rgba(255, 255, 255, 0.6);
 }
 
 .dark {
@@ -23,6 +25,8 @@
   --color-text-primary: #f9f9ff;
   --color-primary-text: 122 174 255;
   --color-text-secondary: #94a3b8;
+  --color-bone: #334155;
+  --color-shine: rgba(148, 163, 184, 0.14);
 }
 
 @layer base {
@@ -53,6 +57,37 @@
 
 .dark .glass {
   background: rgba(11, 15, 25, 0.9);
+}
+
+/* Loading skeletons: one band of light sweeps across each card */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-bone {
+  background-color: var(--color-bone);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, var(--color-shine) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: skeleton-shine 1.8s ease-in-out infinite;
+}
+
+@keyframes skeleton-shine {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
 }
 
 /* Gradient Utility */

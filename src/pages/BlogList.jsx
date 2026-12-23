@@ -5,7 +5,7 @@ import { SectionWrapper } from "../hoc";
 import { blogService } from "../utils/api";
 import FeaturedBlogCard from "../components/FeaturedBlogCard";
 import BlogCard from "../components/BlogCard";
-import BlogSkeleton from "../components/BlogSkeleton";
+import BlogSkeleton, { FeaturedBlogSkeleton } from "../components/BlogSkeleton";
 import Pagination from "../components/Pagination";
 
 const BlogList = () => {
@@ -61,20 +61,6 @@ const BlogList = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen pt-40 bg-surface-base">
-        <div className="max-w-[1400px] mx-auto px-8 sm:px-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 pb-20">
-            {[...Array(6)].map((_, i) => (
-              <BlogSkeleton key={i} index={i} />
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
-
   const mainFeatured = featuredNode.primary || blogs[0];
   const mainFeaturedId = mainFeatured?._id || mainFeatured?.id;
   
@@ -114,10 +100,12 @@ const BlogList = () => {
         </div>
       </header>
 
-      <div className="px-3 sm:px-3 mx-auto">
+      <div className="px-3 sm:px-3 mx-auto" aria-busy={loading}>
+        <p role="status" className="sr-only">{loading ? "Loading articles" : ""}</p>
+
         {/* MAIN FEATURED COVER - Only on Page 1 */}
         <AnimatePresence mode="wait">
-            {currentPage === 1 && mainFeatured && (
+            {currentPage === 1 && (loading || mainFeatured) && (
                 <motion.section 
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -129,7 +117,11 @@ const BlogList = () => {
                     </div>
 
                     <div className="w-full">
-                    <FeaturedBlogCard blog={mainFeatured} readingTime={5} />
+                    {loading ? (
+                        <FeaturedBlogSkeleton />
+                    ) : (
+                        <FeaturedBlogCard blog={mainFeatured} readingTime={5} />
+                    )}
                     </div>
                 </motion.section>
             )}
@@ -148,7 +140,8 @@ const BlogList = () => {
           </div>
           
           <div className={`grid grid-cols-1 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-12 lg:gap-16 transition-opacity duration-300 ${pageLoading ? 'opacity-40 pointer-events-none' : 'opacity-100'}`}>
-            {filteredBlogs.map((blog, index) => {
+            {loading && [...Array(6)].map((_, i) => <BlogSkeleton key={i} />)}
+            {!loading && filteredBlogs.map((blog, index) => {
               // Asymmetric Grid Logic - Featured card in catalog is only for the first item on Page 1
               const isFirstInCatalog = currentPage === 1 && index === 0;
               return (
@@ -164,7 +157,7 @@ const BlogList = () => {
           </div>
 
           {/* EMPTY STATE */}
-          {filteredBlogs.length === 0 && !pageLoading && (
+          {filteredBlogs.length === 0 && !loading && !pageLoading && (
             <div className="py-40 text-center">
                 <p className="text-text-secondary font-mono text-sm uppercase tracking-widest">End of Archive.</p>
             </div>
