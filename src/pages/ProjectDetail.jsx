@@ -1,155 +1,117 @@
-import React, { useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { projectService } from "../utils/api";
+import { useGoToSection } from "../utils/useGoToSection";
+import Icon from "../components/Icon";
 
 const ProjectDetail = () => {
   const { id } = useParams();
+  const goToSection = useGoToSection();
   const [project, setProject] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    const loadProject = async () => {
-      try {
-        const res = await projectService.getById(id);
-        setProject(res.data?.data || null);
-      } catch (err) {
-        console.error("Error fetching project details:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-    loadProject();
+    projectService
+      .getById(id)
+      .then((res) => setProject(res.data?.data || null))
+      .catch((err) => console.error("Error fetching project details:", err))
+      .finally(() => setLoading(false));
   }, [id]);
+
+  const backLink = (
+    <button type="button" onClick={() => goToSection("work")} className="link">
+      <Icon name="back" className="w-4 h-4" /> Back to all work
+    </button>
+  );
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-surface-base pt-24">
-        <div className="w-12 h-12 rounded-full border-2 border-primary/10 border-t-primary animate-spin" />
-        <p className="text-text-secondary text-xs font-mono uppercase tracking-[0.3em]">
-          Loading Case Study...
-        </p>
+      <div className="wrap min-h-screen pt-36" aria-busy="true">
+        <p role="status" className="sr-only">Loading project</p>
+        <div aria-hidden="true" className="skeleton space-y-6">
+          <div className="skeleton-bone rounded h-14 w-3/5" />
+          <div className="skeleton-bone rounded h-5 w-64" />
+          <div className="skeleton-bone rounded-lg aspect-video w-full" />
+        </div>
       </div>
     );
   }
 
   if (!project) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-6 bg-surface-base pt-24 px-6 text-center">
-        <h1 className="text-4xl font-heading font-bold text-text-primary">Case Study Not Found</h1>
-        <p className="text-text-secondary max-w-md">
-          The requested deployment could not be located or may have been archived.
-        </p>
-        <Link
-          to="/#work"
-          className="bg-primary text-white font-body font-bold py-3 px-8 rounded-sm hover:bg-primary-container transition-colors"
-        >
-          Back to Selected Deployments
-        </Link>
+      <div className="wrap min-h-[70vh] pt-36">
+        <h1 className="text-5xl leading-tight">This project isn&apos;t here.</h1>
+        <p className="mt-4 mb-4 text-lg text-text-secondary">It may have moved or been unpublished.</p>
+        {backLink}
       </div>
     );
   }
 
   const tags = project.resolved_tags?.length ? project.resolved_tags : project.tags || [];
+  const facts = [
+    ["Category", project.category],
+    ["Status", project.status],
+    ["Built with", tags.map((tag) => tag.name || tag).join(", ")],
+  ].filter(([, value]) => value);
 
   return (
-    <article className="min-h-screen bg-surface-base pt-32 pb-24 px-6 sm:px-16">
+    <div className="wrap min-h-screen pt-28 lg:pt-32 pb-20 lg:pb-28">
       <Helmet>
-        <title>{project.name} | Case Study</title>
+        <title>{`${project.name} | Anmol Mehta`}</title>
         <meta
           name="description"
           content={project.description?.replace(/<[^>]*>?/gm, "").slice(0, 155) || project.name}
         />
       </Helmet>
 
-      <div className="max-w-5xl mx-auto">
-        <div className="mb-10 flex items-center gap-3 text-xs font-mono uppercase tracking-[0.2em] text-text-secondary">
-          <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-          <span>/</span>
-          <a href="/#work" className="hover:text-primary transition-colors">Projects</a>
-          <span>/</span>
-          <span className="text-primary font-bold">{project.category || "Case Study"}</span>
-        </div>
+      {backLink}
+      <h1 className="mt-4 text-5xl lg:text-[80px] leading-none tracking-[-0.04em] break-words">{project.name}</h1>
 
-        <div className="flex flex-wrap items-center gap-3 mb-6">
-          {project.status && (
-            <span className="bg-primary/10 text-primary px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest">
-              {project.status}
-            </span>
-          )}
-          {tags.map((tag, i) => (
-            <span
-              key={tag._id || tag.id || i}
-              className="bg-surface-card text-text-secondary px-4 py-1.5 rounded-full text-xs font-mono font-bold uppercase tracking-widest"
-            >
-              {tag.name || tag}
-            </span>
-          ))}
-        </div>
-
-        <h1 className="text-4xl sm:text-6xl font-heading font-bold text-text-primary leading-tight mb-8">
-          {project.name}
-        </h1>
-
-        <div className="flex flex-wrap gap-4 mb-12">
+      {(project.live_link || project.github_link) && (
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
           {project.live_link && (
-            <a
-              href={project.live_link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-primary text-white font-body font-bold py-3.5 px-8 rounded-sm hover:bg-primary-container transition-colors"
-            >
-              Launch Live Demo ↗
-            </a>
+            <a href={project.live_link} target="_blank" rel="noopener noreferrer" className="btn">Open the live site</a>
           )}
           {project.github_link && (
-            <a
-              href={project.github_link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-primary/20 text-primary font-body font-bold py-3.5 px-8 rounded-sm hover:bg-surface-card transition-colors"
-            >
-              View Source Code
+            <a href={project.github_link} target="_blank" rel="noopener noreferrer" className="link">
+              View the source code <Icon name="out" className="w-4 h-4" />
             </a>
           )}
         </div>
+      )}
 
-        {project.image_path && (
-          <div className="w-full aspect-[16/9] rounded-sm overflow-hidden bg-surface-card mb-16 shadow-modal">
-            <img
-              src={project.image_path}
-              alt={project.name}
-              className="w-full h-full object-cover"
-            />
-          </div>
-        )}
+      {project.image_path && (
+        <img
+          src={project.image_path}
+          alt=""
+          className="mt-12 w-full aspect-video object-cover rounded-lg border border-line bg-surface-card"
+        />
+      )}
 
-        <div className="bg-surface-section p-8 sm:p-12 rounded-sm mb-12">
-          <p className="text-primary font-mono text-xs uppercase tracking-[0.3em] mb-4">
-            01 // Overview
-          </p>
-          <div
-            className="prose prose-lg dark:prose-invert max-w-none text-text-secondary"
-            dangerouslySetInnerHTML={{
-              __html: project.description || "<p>No overview provided.</p>",
-            }}
-          />
+      <div className="mt-14 grid lg:grid-cols-[240px_minmax(0,680px)] gap-x-16 gap-y-10">
+        <dl className="border-t border-line self-start">
+          {facts.map(([label, value]) => (
+            <div key={label} className="border-b border-line py-4">
+              <dt className="text-sm text-text-secondary">{label}</dt>
+              <dd className="mt-1">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div>
+          {project.description && (
+            <div className="prose article max-w-none" dangerouslySetInnerHTML={{ __html: project.description }} />
+          )}
+          {project.case_study && (
+            <>
+              <h2 className="mt-14 mb-6 text-3xl">How it was built</h2>
+              <div className="prose article max-w-none" dangerouslySetInnerHTML={{ __html: project.case_study }} />
+            </>
+          )}
         </div>
-
-        {project.case_study && (
-          <div className="bg-surface-card p-8 sm:p-12 rounded-sm">
-            <p className="text-primary font-mono text-xs uppercase tracking-[0.3em] mb-4">
-              02 // Technical Case Study
-            </p>
-            <div
-              className="prose prose-lg dark:prose-invert max-w-none text-text-primary"
-              dangerouslySetInnerHTML={{ __html: project.case_study }}
-            />
-          </div>
-        )}
       </div>
-    </article>
+    </div>
   );
 };
 

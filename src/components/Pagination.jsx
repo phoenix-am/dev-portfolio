@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import PropTypes from 'prop-types';
+import Icon from './Icon';
 
 const Pagination = ({ currentPage, totalPages, onPageChange }) => {
   if (totalPages <= 1) return null;
@@ -37,63 +37,47 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
 
   const pageNumbers = getPageNumbers();
 
+  const stepClass =
+    "inline-flex items-center gap-2 min-h-[44px] px-2 text-primary font-medium disabled:opacity-40 disabled:cursor-not-allowed";
+
   return (
-    <nav className="flex items-center justify-center gap-3 py-12 border-t border-primary/5">
-      {/* Previous Button */}
-      <button
-        onClick={() => onPageChange(currentPage - 1)}
-        disabled={currentPage === 1}
-        className="group px-4 py-2 text-xs font-mono uppercase tracking-[0.2em] text-text-secondary hover:text-primary disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-200"
-      >
-         <span className="inline-block transition-transform group-hover:-translate-x-1">←</span> Prev
+    <nav aria-label="Pages" className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2">
+      <button type="button" onClick={() => onPageChange(currentPage - 1)} disabled={currentPage === 1} className={stepClass}>
+        <Icon name="back" className="w-4 h-4" /> Newer
       </button>
 
-      {/* Page Numbers */}
       <div className="flex items-center gap-1">
-        {pageNumbers.map((page, index) => {
-          if (page === '...') {
-            return (
-              <span key={`ellipsis-${index}`} className="px-3 text-text-secondary font-mono text-sm select-none">
-                ...
-              </span>
-            );
-          }
-
-          const isActive = currentPage === page;
-
-          return (
+        {pageNumbers.map((page, index) =>
+          page === '...' ? (
+            <span key={`ellipsis-${index}`} className="px-2 text-text-secondary">...</span>
+          ) : (
             <button
               key={page}
+              type="button"
               onClick={() => onPageChange(page)}
-              className={`relative h-10 w-10 flex items-center justify-center text-sm font-mono transition-all duration-200 ${
-                isActive 
-                ? 'text-primary font-bold' 
-                : 'text-text-secondary hover:text-primary'
+              aria-label={`Page ${page}`}
+              aria-current={currentPage === page ? "page" : undefined}
+              className={`h-11 w-11 rounded-lg transition-colors ${
+                currentPage === page ? "bg-accent text-accent-on font-medium" : "text-text-secondary hover:text-primary"
               }`}
             >
-              <span className="relative z-10">{page.toString().padStart(2, '0')}</span>
-              {isActive && (
-                <motion.div 
-                    layoutId="pagination-active"
-                    className="absolute inset-0 bg-primary/5 rounded-sm"
-                    transition={{ type: "spring", bounce: 0.1, duration: 0.5 }}
-                />
-              )}
+              {page}
             </button>
-          );
-        })}
+          )
+        )}
       </div>
 
-      {/* Next Button */}
-      <button
-        onClick={() => onPageChange(currentPage + 1)}
-        disabled={currentPage === totalPages}
-        className="group px-4 py-2 text-xs font-mono uppercase tracking-[0.2em] text-text-secondary hover:text-primary disabled:opacity-20 disabled:cursor-not-allowed transition-all duration-200"
-      >
-        Next <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
+      <button type="button" onClick={() => onPageChange(currentPage + 1)} disabled={currentPage === totalPages} className={stepClass}>
+        Older <Icon name="arrow" className="w-4 h-4" />
       </button>
     </nav>
   );
+};
+
+Pagination.propTypes = {
+  currentPage: PropTypes.number.isRequired,
+  totalPages: PropTypes.number.isRequired,
+  onPageChange: PropTypes.func.isRequired,
 };
 
 export default Pagination;

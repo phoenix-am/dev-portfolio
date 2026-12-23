@@ -1,8 +1,4 @@
 import {
-  mobile,
-  backend,
-  creator,
-  web,
   javascript,
   typescript,
   html,
@@ -19,50 +15,39 @@ import {
 } from "../assets";
 
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
-  {
-    id: "experience",
-    title: "Experience",
-  },
-  {
-    id: "work",
-    title: "Work",
-  },
-  {
-    id: "contact",
-    title: "Contact",
-  },
+  { id: "work", title: "Work" },
+  { path: "/blogs", title: "Writing" },
+  { id: "about", title: "About" },
+  { id: "experience", title: "Experience" },
+  { id: "contact", title: "Contact" },
 ];
 
 const services = [
   {
-    title: "Web Developer",
-    icon: web,
+    title: "Web development",
+    description: "Accessible React applications built with clean component boundaries and predictable state.",
   },
   {
-    title: "React Native Developer",
-    icon: mobile,
+    title: "Mobile apps with React Native",
+    description: "Cross-platform iOS and Android products that feel native and share core logic.",
   },
   {
-    title: "Backend Developer",
-    icon: backend,
+    title: "Backend and APIs",
+    description: "Node services, relational schemas and authentication layers designed to stay maintainable.",
   },
   {
-    title: "Content Creator",
-    icon: creator,
+    title: "Technical writing",
+    description: "Long-form notes on architecture trade-offs, system design and pragmatic engineering.",
   },
 ];
 
 const technologies = [
   {
-    name: "HTML 5",
+    name: "HTML",
     icon: html,
   },
   {
-    name: "CSS 3",
+    name: "CSS",
     icon: css,
   },
   {
@@ -74,7 +59,7 @@ const technologies = [
     icon: typescript,
   },
   {
-    name: "React JS",
+    name: "React",
     icon: reactjs,
   },
   {
@@ -86,7 +71,7 @@ const technologies = [
     icon: tailwind,
   },
   {
-    name: "Node JS",
+    name: "Node.js",
     icon: nodejs,
   },
   {
@@ -94,19 +79,19 @@ const technologies = [
     icon: mongodb,
   },
   {
-    name: "Three JS",
+    name: "Three.js",
     icon: threejs,
   },
   {
-    name: "git",
+    name: "Git",
     icon: git,
   },
   {
-    name: "figma",
+    name: "Figma",
     icon: figma,
   },
   {
-    name: "docker",
+    name: "Docker",
     icon: docker,
   },
 ];

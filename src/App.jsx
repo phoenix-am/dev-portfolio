@@ -12,7 +12,6 @@ import {
   BlogShowcase,
   Footer,
 } from "./components";
-import GitHubShowcase from "./components/GitHubShowcase";
 import CommandPalette from "./components/CommandPalette";
 import BlogList from "./pages/BlogList";
 import BlogDetail from "./pages/BlogDetail";
@@ -24,71 +23,32 @@ const LandingPage = () => {
   const hasTestimonials = usePortfolioData()?.testimonials?.length > 0;
 
   return (
-  <>
-    <Helmet>
-      <title>Anmol Portfolio | The Technical Editor // Software Architect</title>
-      <meta name="description" content="Explore the premium editorial portfolio of Anmol, a software architect specializing in structured sophistication and high-end digital experiences." />
-      <meta property="og:title" content="Anmol Portfolio | Technical Editor" />
-      <meta property="og:description" content="Premium developer portfolio and technical publication." />
-      <meta property="og:type" content="website" />
-    </Helmet>
-    
-    <div className='relative'>
+    <>
+      <Helmet>
+        <title>Anmol Mehta | Full-stack engineer</title>
+        <meta name="description" content="Anmol Mehta is a full-stack engineer working across React, React Native and Node. Projects, writing and contact." />
+        <meta property="og:title" content="Anmol Mehta | Full-stack engineer" />
+        <meta property="og:description" content="Projects and writing by Anmol Mehta, a full-stack engineer." />
+        <meta property="og:type" content="website" />
+      </Helmet>
+
       <Hero />
-    </div>
-    
-    <div className="bg-surface-base">
-      <About />
-    </div>
-
-    {hasExperience && (
-      <div className="bg-surface-section">
-        <Experience />
-      </div>
-    )}
-    
-    <div className="bg-surface-base">
-      <Tech />
-    </div>
-
-    <div className="bg-surface-section">
       <Works />
-    </div>
-
-    <div className="bg-surface-base">
-      <GitHubShowcase />
-    </div>
-
-    <div className="bg-surface-section">
-      <BlogShowcase />
-    </div>
-
-    {hasTestimonials && (
-      <div className="bg-surface-base">
-        <Feedbacks />
-      </div>
-    )}
-
-    <div className='bg-surface-section relative z-0'>
-      <Contact />
-    </div>
-  </>
+      <div className="border-t border-line"><About /></div>
+      {hasExperience && <div className="border-t border-line"><Experience /></div>}
+      <div className="border-t border-line"><Tech /></div>
+      <div className="border-t border-line"><BlogShowcase /></div>
+      {hasTestimonials && <div className="border-t border-line"><Feedbacks /></div>}
+      <div className="bg-band"><Contact /></div>
+    </>
   );
 };
 
 const NotFound = () => (
-  <div className="min-h-[70vh] flex flex-col items-center justify-center gap-6 px-6 text-center pt-24">
-    <span className="text-primary font-mono text-xs uppercase tracking-[0.3em]">404 // Route Not Found</span>
-    <h1 className="text-5xl font-heading font-bold text-text-primary">Page Missing</h1>
-    <p className="text-text-secondary max-w-md">
-      The requested archive or deployment page does not exist.
-    </p>
-    <Link
-      to="/"
-      className="bg-primary text-white font-body font-bold py-3 px-8 rounded-sm hover:bg-primary-container transition-colors"
-    >
-      Return Home
-    </Link>
+  <div className="wrap min-h-[70vh] pt-36">
+    <h1 className="text-5xl leading-tight">This page isn&apos;t here.</h1>
+    <p className="mt-4 text-lg text-text-secondary">The address may be wrong, or the page has moved.</p>
+    <Link to="/" className="link mt-4">Go to the homepage</Link>
   </div>
 );
 
@@ -96,7 +56,7 @@ const App = () => {
   return (
     <PortfolioProvider>
       <BrowserRouter>
-        <div className='relative z-0 bg-surface-base transition-colors duration-300'>
+        <div className="bg-surface-base">
           <Navbar />
           <CommandPalette />
           <Routes>

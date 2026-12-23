@@ -1,22 +1,24 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext";
 import { useHasExperience } from "../context/PortfolioContext";
+import { useGoToSection } from "../utils/useGoToSection";
 
 const ACTIONS = [
-  { label: "Home / Top", type: "route", target: "/" },
-  { label: "About & Expertise", type: "hash", target: "/#about" },
-  { label: "Career Experience", type: "hash", target: "/#experience" },
-  { label: "Selected Projects", type: "hash", target: "/#work" },
-  { label: "Editorial Blog Archive", type: "route", target: "/blogs" },
-  { label: "Initiate Contact", type: "hash", target: "/#contact" },
-  { label: "Toggle Light / Dark Theme", type: "theme" },
+  { label: "Home", kind: "Page", path: "/" },
+  { label: "Work", kind: "Section", section: "work" },
+  { label: "About", kind: "Section", section: "about" },
+  { label: "Experience", kind: "Section", section: "experience" },
+  { label: "Writing", kind: "Page", path: "/blogs" },
+  { label: "Contact", kind: "Section", section: "contact" },
+  { label: "Switch light or dark mode", kind: "Setting", theme: true },
 ];
 
 const CommandPalette = () => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+  const goToSection = useGoToSection();
   const { toggleTheme } = useTheme();
   const hasExperience = useHasExperience();
 
@@ -39,7 +41,7 @@ const CommandPalette = () => {
   }, []);
 
   const filtered = useMemo(() => {
-    const actions = ACTIONS.filter((a) => a.target !== "/#experience" || hasExperience);
+    const actions = ACTIONS.filter((a) => a.section !== "experience" || hasExperience);
     if (!query.trim()) return actions;
     const q = query.toLowerCase();
     return actions.filter((a) => a.label.toLowerCase().includes(q));
@@ -48,57 +50,56 @@ const CommandPalette = () => {
   const execute = (action) => {
     setOpen(false);
     setQuery("");
-    if (action.type === "theme") {
-      toggleTheme();
-    } else if (action.type === "route") {
-      navigate(action.target);
-    } else if (action.type === "hash") {
-      window.location.href = action.target;
-    }
+    if (action.theme) toggleTheme();
+    else if (action.path) navigate(action.path);
+    else goToSection(action.section);
   };
 
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-[120] bg-black/50 backdrop-blur-sm flex items-start justify-center pt-28 px-4"
+      className="fixed inset-0 z-[120] bg-black/50 flex items-start justify-center pt-28 px-4"
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-lg bg-surface-base rounded-sm shadow-modal border border-primary/15 overflow-hidden"
+        role="dialog"
+        aria-label="Search or jump to"
+        className="w-full max-w-lg bg-surface-card rounded-lg shadow-modal border border-line overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="p-4 border-b border-primary/10 flex items-center gap-3">
-          <span className="font-mono text-xs text-primary font-bold">⌘K</span>
+        <div className="px-4 border-b border-line flex items-center gap-3">
           <input
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to section, open blogs, or toggle theme..."
-            className="w-full bg-transparent text-text-primary outline-none text-sm font-body"
+            onKeyDown={(e) => e.key === "Enter" && filtered[0] && execute(filtered[0])}
+            placeholder="Search or jump to"
+            aria-label="Search or jump to"
+            className="w-full h-14 bg-transparent text-text-primary placeholder:text-text-secondary outline-none focus-visible:outline-none"
           />
           <button
+            type="button"
             onClick={() => setOpen(false)}
-            className="text-xs font-mono text-text-secondary hover:text-primary"
+            className="min-h-[44px] text-sm text-text-secondary hover:text-primary"
           >
-            ESC
+            Close
           </button>
         </div>
         <div className="p-2 max-h-80 overflow-y-auto">
           {filtered.map((action) => (
             <button
               key={action.label}
+              type="button"
               onClick={() => execute(action)}
-              className="w-full text-left px-4 py-3 rounded-sm hover:bg-surface-card text-text-primary text-sm font-body flex items-center justify-between transition-colors"
+              className="w-full min-h-[44px] text-left px-3 rounded-lg hover:bg-accent hover:text-accent-on flex items-center justify-between transition-colors"
             >
               <span>{action.label}</span>
-              <span className="text-xs font-mono uppercase tracking-widest text-primary">
-                {action.type}
-              </span>
+              <span className="text-sm opacity-70">{action.kind}</span>
             </button>
           ))}
           {filtered.length === 0 && (
-            <p className="text-center text-text-secondary text-sm py-6">No matching commands</p>
+            <p className="text-center text-text-secondary py-6">Nothing matches that.</p>
           )}
         </div>
       </div>

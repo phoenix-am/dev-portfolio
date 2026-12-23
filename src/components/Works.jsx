@@ -1,207 +1,154 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { styles } from "../styles";
-import { github } from "../assets";
+import { useEffect, useMemo, useState } from "react";
+import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
 import { SectionWrapper } from "../hoc";
-import { fadeIn, textVariant } from "../utils/motions";
-import { projectService } from "../utils/api";
+import { githubService, projectService } from "../utils/api";
+import FilterButtons from "./FilterButtons";
+import Icon from "./Icon";
 
-const ProjectCard = ({ index, project }) => {
-  const navigate = useNavigate();
-  const isLarge = index % 3 === 0;
-  const projectId = project._id || project.id;
-  const formattedDate = project.createdAt
-    ? new Date(project.createdAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })
-    : "Featured";
+// Below this a filter is more to read than the list itself
+const FILTER_FROM = 7;
+
+const plainText = (html) =>
+  new DOMParser().parseFromString(html || "", "text/html").body.textContent.trim();
+
+const toProjectRow = (project) => ({
+  key: project._id || project.id,
+  name: project.name || "Untitled project",
+  description: plainText(project.description),
+  group: project.category || "",
+  to: `/projects/${project._id || project.id}`,
+});
+
+const toRepoRow = (repo) => ({
+  key: repo.id,
+  name: repo.name,
+  description: repo.description || "",
+  group: repo.language || "",
+  href: repo.html_url,
+});
+
+const Row = ({ row }) => {
+  const content = (
+    <>
+      <span className="lg:col-span-5 font-heading font-bold text-[32px] lg:text-[44px] leading-tight tracking-[-0.03em] break-words">
+        {row.name}
+      </span>
+      <span className="lg:col-span-5 lg:pt-3 text-base lg:text-lg leading-snug opacity-80 line-clamp-2">
+        {row.description}
+      </span>
+      <span className="lg:col-span-2 lg:pt-4 flex items-center lg:justify-end gap-3 text-sm font-medium">
+        {row.group}
+        <Icon
+          name={row.href ? "out" : "arrow"}
+          className="w-5 h-5 lg:opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+        />
+      </span>
+    </>
+  );
+  const className =
+    "group grid lg:grid-cols-12 gap-x-6 gap-y-2 py-6 lg:px-7 lg:py-7 transition-colors hover:bg-accent hover:text-accent-on";
 
   return (
-    <motion.div
-      variants={fadeIn("up", "spring", Math.min(index * 0.12, 0.5), 0.7)}
-      className={`${isLarge ? "lg:col-span-8" : "lg:col-span-4"} col-span-12 group`}
-    >
-      <div
-        onClick={() => projectId && navigate(`/projects/${projectId}`)}
-        className="bg-surface-card border border-primary/5 rounded-md overflow-hidden transition-all duration-300 hover:bg-surface-floating hover:-translate-y-1 hover:shadow-modal cursor-pointer flex flex-col h-full"
-      >
-        <div className="relative w-full aspect-[16/9] overflow-hidden bg-surface-section">
-          <img
-            src={project.image_path || "https://placehold.co/800x450?text=Project+Preview"}
-            alt={project.name}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
-
-          <div
-            className="absolute top-5 right-5 flex gap-2.5"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {project.live_link && (
-              <button
-                type="button"
-                onClick={() => window.open(project.live_link, "_blank", "noopener,noreferrer")}
-                title="Live Demo"
-                className="bg-slate-950/70 backdrop-blur-md text-white px-3.5 py-2 rounded-full hover:bg-primary text-xs font-mono font-bold uppercase tracking-wider transition-colors"
-              >
-                Live ↗
-              </button>
-            )}
-            {project.github_link && (
-              <button
-                type="button"
-                onClick={() => window.open(project.github_link, "_blank", "noopener,noreferrer")}
-                title="Source Code"
-                className="bg-slate-950/70 backdrop-blur-md p-2.5 rounded-full hover:bg-primary transition-colors"
-              >
-                <img src={github} alt="github" className="w-4 h-4 object-contain invert" />
-              </button>
-            )}
-          </div>
-
-          {project.category && (
-            <span className="absolute bottom-4 left-5 text-xs font-mono uppercase tracking-[0.2em] text-white/90 bg-slate-950/60 backdrop-blur-md px-3 py-1 rounded-full">
-              {project.category}
-            </span>
-          )}
-        </div>
-
-        <div className="p-8 sm:p-10 flex flex-col flex-1">
-          <div className="flex flex-wrap items-center gap-2 mb-5">
-            {project.status && (
-              <span className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest leading-none">
-                {project.status}
-              </span>
-            )}
-            {project.is_featured && (
-              <span className="bg-amber-500/15 text-amber-600 dark:text-amber-300 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-widest leading-none">
-                Featured
-              </span>
-            )}
-          </div>
-
-          <h3 className="text-2xl sm:text-4xl font-heading font-bold text-text-primary mb-3 leading-tight group-hover:text-primary transition-colors">
-            {project.name || "Untitled Project"}
-          </h3>
-
-          <p className="text-text-secondary text-base sm:text-lg leading-relaxed font-body mb-8 line-clamp-2">
-            {project.description?.replace(/<[^>]*>?/gm, "") ||
-              "Experimental architecture focused on performance and scale."}
-          </p>
-
-          <div className="mt-auto pt-6 border-t border-primary/10 flex items-center justify-between">
-            <span className="text-xs font-mono text-text-secondary uppercase tracking-[0.2em]">
-              {formattedDate}
-            </span>
-            <span className="text-primary text-xs font-heading font-bold uppercase tracking-[0.15em] flex items-center gap-2">
-              Case Study <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </motion.div>
+    <li className="border-b border-line">
+      {row.to ? (
+        <Link to={row.to} className={className}>{content}</Link>
+      ) : (
+        <a href={row.href} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>
+      )}
+    </li>
   );
 };
 
-const Works = () => {
-  const [projects, setProjects] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState("All");
+Row.propTypes = { row: PropTypes.object.isRequired };
 
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        const res = await projectService.getAll({ limit: 100 });
-        const rawData = res.data?.data || res.data;
-        const projectArray = (rawData?.projects || (Array.isArray(rawData) ? rawData : []))
-          .filter((p) => p.status !== "Archived");
-        setProjects(projectArray);
-      } catch (error) {
-        console.error("Error fetching projects:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchProjects();
-  }, []);
-
-  const categories = useMemo(() => {
-    const unique = Array.from(new Set(projects.map((p) => p.category).filter(Boolean)));
-    return ["All", ...unique];
-  }, [projects]);
-
-  const filteredProjects = useMemo(() => {
-    if (selectedCategory === "All") return projects;
-    return projects.filter((p) => p.category === selectedCategory);
-  }, [projects, selectedCategory]);
-
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center h-[360px] gap-6">
-        <div className="w-12 h-12 rounded-full border-2 border-primary/10 border-t-primary animate-spin" />
-        <p className="text-text-secondary text-xs font-mono uppercase tracking-[0.3em]">Querying Archive...</p>
-      </div>
-    );
-  }
+const RowList = ({ rows, filterLabel }) => {
+  const [selected, setSelected] = useState("All");
+  const groups = useMemo(() => ["All", ...new Set(rows.map((r) => r.group).filter(Boolean))], [rows]);
+  const visible = selected === "All" ? rows : rows.filter((r) => r.group === selected);
 
   return (
-    <div className="asymmetric-grid">
-      <div className="col-span-12">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div>
-            <motion.div variants={textVariant()}>
-              <p className={styles.sectionSubText}>Portfolio</p>
-              <h2 className={styles.sectionHeadText}>Selected Deployments.</h2>
-            </motion.div>
-
-            <motion.p
-              variants={fadeIn("", "", 0.1, 1)}
-              className="mt-6 text-text-secondary text-lg sm:text-xl max-w-2xl leading-relaxed font-body"
-            >
-              A curated collection of production architectures, developer tools, and high-fidelity digital interfaces.
-            </motion.p>
-          </div>
-
-          {categories.length > 1 && (
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setSelectedCategory(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-mono uppercase tracking-widest transition-all ${
-                    selectedCategory === cat
-                      ? "bg-primary text-white font-bold shadow-sm"
-                      : "bg-surface-card text-text-secondary hover:text-primary hover:bg-surface-floating"
-                  }`}
-                >
-                  {cat}
-                </button>
-              ))}
-            </div>
-          )}
+    <>
+      {rows.length >= FILTER_FROM && groups.length > 2 && (
+        <div className="mb-6">
+          <FilterButtons label={filterLabel} options={groups} selected={selected} onSelect={setSelected} />
         </div>
+      )}
+      <ul className="border-t border-line">
+        {visible.map((row) => <Row key={row.key} row={row} />)}
+      </ul>
+    </>
+  );
+};
 
-        <div className="mt-16 grid grid-cols-12 gap-x-4 gap-y-8 lg:gap-10">
-          {filteredProjects.map((project, index) => (
-            <ProjectCard key={project._id || project.id || index} index={index} project={project} />
-          ))}
+RowList.propTypes = {
+  rows: PropTypes.array.isRequired,
+  filterLabel: PropTypes.string.isRequired,
+};
 
-          {filteredProjects.length === 0 && (
-            <div className="col-span-12 p-12 sm:p-16 bg-surface-card border border-primary/10 rounded-md text-center">
-              <p className="text-primary font-mono text-xs uppercase tracking-[0.3em] mb-3">
-                00 // Deployment Archive
-              </p>
-              <h3 className="text-2xl font-heading font-bold text-text-primary mb-2">
-                No Projects Published Yet
-              </h3>
-              <p className="text-text-secondary max-w-md mx-auto">
-                Add your first project from the Admin CMS to showcase architecture summaries, live demos, and technical case studies here.
-              </p>
-            </div>
-          )}
-        </div>
+const LoadingRows = () => (
+  <div aria-hidden="true" className="skeleton border-t border-line">
+    {[...Array(4)].map((_, i) => (
+      <div key={i} className="grid lg:grid-cols-12 gap-x-6 gap-y-3 border-b border-line py-6 lg:px-7 lg:py-9">
+        <div className="skeleton-bone rounded h-8 w-56 lg:col-span-5" />
+        <div className="skeleton-bone rounded h-5 w-4/5 lg:col-span-5 lg:mt-2" />
+        <div className="skeleton-bone rounded h-4 w-20 lg:col-span-2 lg:mt-2 lg:justify-self-end" />
       </div>
+    ))}
+  </div>
+);
+
+const Works = () => {
+  const [projects, setProjects] = useState([]);
+  const [github, setGithub] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadProjects = projectService
+      .getAll({ limit: 100 })
+      .then((res) => {
+        const data = res.data?.data || res.data;
+        const list = data?.projects || (Array.isArray(data) ? data : []);
+        setProjects(list.filter((p) => p.status !== "Archived").map(toProjectRow));
+      })
+      .catch((err) => console.error("Error fetching projects:", err));
+
+    const loadRepos = githubService
+      .getShowcase()
+      .then((res) => {
+        const data = res.data?.data;
+        if (data?.configured && data.showSection && data.profile) {
+          setGithub({ url: data.profile.html_url, rows: (data.repos || []).slice(0, 9).map(toRepoRow) });
+        }
+      })
+      .catch((err) => console.error("Failed to fetch GitHub showcase:", err));
+
+    Promise.all([loadProjects, loadRepos]).then(() => setLoading(false));
+  }, []);
+
+  const repos = github?.rows || [];
+
+  return (
+    <div aria-busy={loading}>
+      <h2 className="text-4xl leading-tight mb-8">Selected work</h2>
+
+      {loading && <LoadingRows />}
+      {!loading && projects.length > 0 && <RowList rows={projects} filterLabel="Filter projects by category" />}
+      {!loading && repos.length > 0 && (
+        <>
+          {projects.length > 0 && <h3 className="text-2xl mt-14 mb-6">On GitHub</h3>}
+          <RowList rows={repos} filterLabel="Filter repositories by language" />
+        </>
+      )}
+      {!loading && projects.length === 0 && repos.length === 0 && (
+        <p className="border-t border-line pt-6 text-lg text-text-secondary">Projects will appear here soon.</p>
+      )}
+
+      {github?.url && !loading && (
+        <a href={github.url} target="_blank" rel="noopener noreferrer" className="link mt-6">
+          All repositories on GitHub <Icon name="arrow" className="w-4 h-4" />
+        </a>
+      )}
     </div>
   );
 };

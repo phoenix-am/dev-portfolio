@@ -1,78 +1,28 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import PropTypes from "prop-types";
+import { Link } from "react-router-dom";
+import { blogDate, categoryName, readingTime } from "../utils/blog";
+import Cover from "./Cover";
 
-const getAuthorName = (author) =>
-  [author?.first_name, author?.last_name].filter(Boolean).join(" ") || author?.name || "Anmol";
+const BlogCard = ({ blog }) => (
+  <Link
+    to={`/blogs/${blog.slug}`}
+    className="group grid sm:grid-cols-[200px_1fr] lg:grid-cols-[240px_1fr] gap-x-8 gap-y-4 py-7"
+  >
+    <Cover src={blog.cover_image} label={categoryName(blog)} className="aspect-[16/10]" />
+    <span className="block">
+      <span className="block text-sm text-text-secondary">
+        {[blogDate(blog), readingTime(blog), categoryName(blog)].filter(Boolean).join(", ")}
+      </span>
+      <span className="mt-2 block font-heading font-bold text-2xl leading-snug tracking-tight transition-colors group-hover:text-primary">
+        {blog.title}
+      </span>
+      {blog.excerpt && (
+        <span className="mt-2 max-w-2xl leading-relaxed text-text-secondary line-clamp-2">{blog.excerpt}</span>
+      )}
+    </span>
+  </Link>
+);
 
-const BlogCard = ({ index, blog, readingTime = 5, featured = false }) => {
-  const authorName = getAuthorName(blog.author);
-  return (
-    <motion.div
-        layout
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.4 }}
-        className={`group relative h-full`}
-    >
-        <Link to={`/blogs/${blog.slug}`} className="block h-full cursor-pointer">
-            <div className={`bg-surface-card rounded-sm overflow-hidden transition-all duration-300 hover:bg-surface-floating h-full flex flex-col ${featured ? 'lg:flex-row' : ''}`}>
-                {/* Image Section */}
-                <div className={`relative overflow-hidden bg-surface-base ${featured ? 'lg:w-[45%] h-64 lg:h-auto' : 'h-56 sm:h-64'}`}>
-                    <img 
-                      src={blog.cover_image || `https://picsum.photos/seed/${blog.slug}/800/450`}
-                      alt={blog.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute top-2 left-2">
-                        <span className="bg-primary text-white text-xs uppercase font-mono font-bold px-3 py-1 rounded-full tracking-widest shadow-2xl">
-                           {(typeof blog.category === 'object' ? blog.category?.name : blog.category) || 'Technical'}
-                        </span>
-                    </div>
-                </div>
-
-                {/* Content Section */}
-                <div className={`flex flex-col flex-1 p-6 ${featured ? 'lg:justify-center lg:p-8' : ''}`}>
-                    <div className="flex flex-col h-full">
-                        <div className="flex items-center gap-3 mb-2">
-                            <span className="text-primary font-mono text-xs uppercase tracking-[0.2em] font-bold">
-                                {new Date(blog.published_at || blog.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}
-                            </span>
-                            <span className="w-1 h-1 rounded-full bg-primary/20" />
-                            <span className="text-text-secondary font-mono text-xs uppercase tracking-[0.2em]">
-                                {readingTime} min
-                            </span>
-                        </div>
-                        
-                        <h3 className={`text-text-primary font-heading font-bold leading-none mb-2 group-hover:text-primary transition-colors tracking-tighter ${featured ? 'text-3xl sm:text-4xl lg:text-5xl' : 'text-xl sm:text-2xl'}`}>
-                            {blog.title}
-                        </h3>
-                        
-                        <p className={`text-text-secondary font-body leading-tight mb-4 line-clamp-2 ${featured ? 'text-lg' : 'text-base'}`}>
-                            {blog.excerpt || "Analyzing system architectures and editorial design systems for high-performance applications."}
-                        </p>
-                        
-                        <div className="mt-auto pt-4 border-t border-primary/5 flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                                <div className="w-8 h-8 rounded-sm bg-primary flex items-center justify-center text-white text-xs font-heading font-black">
-                                    {authorName.charAt(0).toUpperCase()}
-                                </div>
-                                <div>
-                                    <p className="text-text-primary text-xs font-bold font-heading leading-tight">{authorName}</p>
-                                    <p className="text-primary font-mono text-xs uppercase tracking-widest font-bold">Architect</p>
-                                </div>
-                            </div>
-                            <span className="text-primary text-xs font-bold font-heading uppercase tracking-[0.2em] flex items-center gap-2 group-hover:gap-4 transition-all">
-                                READ <span>→</span>
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </Link>
-    </motion.div>
-  );
-};
+BlogCard.propTypes = { blog: PropTypes.object.isRequired };
 
 export default BlogCard;
