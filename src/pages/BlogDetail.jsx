@@ -2,9 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { blogService, commentService } from "../utils/api";
-import { authorName, blogDate, categoryName, readingTime } from "../utils/blog";
+import { blogDate } from "../utils/blog";
 import { useGoToSection } from "../utils/useGoToSection";
 import BlogCard from "../components/BlogCard";
+import BlogMeta from "../components/BlogMeta";
 import Icon from "../components/Icon";
 
 const EMPTY_COMMENT = { name: "", email: "", content: "" };
@@ -193,9 +194,7 @@ const BlogDetail = () => {
           <h1 className="mt-4 max-w-[17em] text-[40px] sm:text-5xl lg:text-[60px] leading-[1.02] tracking-[-0.035em]">
             {blog.title}
           </h1>
-          <p className="mt-6 opacity-80">
-            {[authorName(blog.author), blogDate(blog), readingTime(blog), categoryName(blog)].filter(Boolean).join(", ")}
-          </p>
+          <BlogMeta blog={blog} show={["author", "date", "time", "category"]} className="mt-6 opacity-80" />
         </div>
       </header>
 

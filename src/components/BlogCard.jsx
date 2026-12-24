@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { blogDate, categoryName, readingTime } from "../utils/blog";
+import { categoryName } from "../utils/blog";
+import BlogMeta from "./BlogMeta";
 import Cover from "./Cover";
 
 const BlogCard = ({ blog }) => (
@@ -10,9 +11,7 @@ const BlogCard = ({ blog }) => (
   >
     <Cover src={blog.cover_image} label={categoryName(blog)} className="aspect-[16/10]" />
     <span className="block">
-      <span className="block text-sm text-text-secondary">
-        {[blogDate(blog), readingTime(blog), categoryName(blog)].filter(Boolean).join(", ")}
-      </span>
+      <BlogMeta blog={blog} show={["date", "time", "category"]} className="text-sm text-text-secondary" />
       <span className="mt-2 block font-heading font-bold text-2xl leading-snug tracking-tight transition-colors group-hover:text-primary">
         {blog.title}
       </span>
