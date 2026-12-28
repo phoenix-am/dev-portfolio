@@ -16,6 +16,7 @@ import CommandPalette from "./components/CommandPalette";
 import BlogList from "./pages/BlogList";
 import BlogDetail from "./pages/BlogDetail";
 import ProjectDetail from "./pages/ProjectDetail";
+import { ContactPage, PrivacyPage, TermsPage } from "./pages/Business";
 import { PortfolioProvider, useHasExperience, usePortfolioData } from "./context/PortfolioContext";
 
 const LandingPage = () => {
@@ -64,6 +65,9 @@ const App = () => {
             <Route path='/projects/:id' element={<ProjectDetail />} />
             <Route path='/blogs' element={<BlogList />} />
             <Route path='/blogs/:slug' element={<BlogDetail />} />
+            <Route path='/contact' element={<ContactPage />} />
+            <Route path='/privacy' element={<PrivacyPage />} />
+            <Route path='/terms' element={<TermsPage />} />
             <Route path='*' element={<NotFound />} />
           </Routes>
           <Footer />

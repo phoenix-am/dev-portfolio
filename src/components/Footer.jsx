@@ -40,6 +40,12 @@ const Footer = () => {
           ))}
         </ul>
       </div>
+      <div className="wrap pb-6 flex flex-wrap items-center gap-x-6 text-[15px] text-text-secondary">
+        <p>Ahmedabad, Gujarat, India</p>
+        <Link to="/contact" className={linkClass}>Business details</Link>
+        <Link to="/privacy" className={linkClass}>Privacy</Link>
+        <Link to="/terms" className={linkClass}>Terms</Link>
+      </div>
     </footer>
   );
 };
