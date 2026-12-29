@@ -1,4 +1,5 @@
 import { getBlog } from "../_blog.js";
+import { SITE_URL } from "../../src/utils/site.js";
 
 // Apps that build link previews don't run JavaScript, so they get the article's details in the HTML.
 // Everyone else gets the normal page straight away, without waiting for the API.
@@ -11,11 +12,11 @@ const escapeHtml = (value) =>
 export const buildTags = (blog, url) => {
   const title = escapeHtml(blog.meta_title || blog.title);
   const description = escapeHtml(blog.meta_description || blog.excerpt);
-  const page = escapeHtml(`${url.origin}/blogs/${encodeURIComponent(blog.slug)}`);
+  const page = escapeHtml(`${SITE_URL}/blogs/${encodeURIComponent(blog.slug)}`);
   const tags = [
     `<title>${title}</title>`,
-    `<meta name="description" content="${description}" />`,
-    `<link rel="canonical" href="${page}" />`,
+    `<meta data-rh="true" name="description" content="${description}" />`,
+    `<link data-rh="true" rel="canonical" href="${page}" />`,
     `<meta property="og:type" content="article" />`,
     `<meta property="og:site_name" content="Anmol Mehta" />`,
     `<meta property="og:title" content="${title}" />`,

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
   About,
@@ -18,6 +18,7 @@ import BlogDetail from "./pages/BlogDetail";
 import ProjectDetail from "./pages/ProjectDetail";
 import { ContactPage, PrivacyPage, TermsPage } from "./pages/Business";
 import { PortfolioProvider, useHasExperience, usePortfolioData } from "./context/PortfolioContext";
+import { SITE_URL } from "./utils/site";
 
 const LandingPage = () => {
   const hasExperience = useHasExperience();
@@ -45,8 +46,22 @@ const LandingPage = () => {
   );
 };
 
+/** The same page also opens on other addresses, so this tells search engines which one counts. */
+const Canonical = () => {
+  const { pathname } = useLocation();
+  return (
+    <Helmet>
+      <link rel="canonical" href={`${SITE_URL}${pathname.replace(/(.)\/+$/, "$1")}`} />
+    </Helmet>
+  );
+};
+
 const NotFound = () => (
   <div className="wrap min-h-[70vh] pt-36">
+    <Helmet>
+      <title>Page not found | Anmol Mehta</title>
+      <meta name="robots" content="noindex" />
+    </Helmet>
     <h1 className="text-5xl leading-tight">This page isn&apos;t here.</h1>
     <p className="mt-4 text-lg text-text-secondary">The address may be wrong, or the page has moved.</p>
     <Link to="/" className="link mt-4">Go to the homepage</Link>
@@ -58,6 +73,7 @@ const App = () => {
     <PortfolioProvider>
       <BrowserRouter>
         <div className="bg-surface-base">
+          <Canonical />
           <Navbar />
           <CommandPalette />
           <Routes>
