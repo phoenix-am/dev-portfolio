@@ -34,7 +34,7 @@ const Row = ({ row }) => {
       <span className="lg:col-span-5 font-heading font-bold text-[32px] lg:text-[44px] leading-tight tracking-[-0.03em] break-words">
         {row.name}
       </span>
-      <span className="lg:col-span-5 lg:pt-3 text-base lg:text-lg leading-snug opacity-80 line-clamp-2">
+      <span className="lg:col-span-5 lg:pt-3 text-base lg:text-lg leading-snug opacity-80 line-clamp-2 self-start">
         {row.description}
       </span>
       <span className="lg:col-span-2 lg:pt-4 flex items-center lg:justify-end gap-3 text-sm font-medium">
