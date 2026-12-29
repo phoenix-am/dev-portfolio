@@ -1,16 +1,18 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { usePortfolioData } from "../context/PortfolioContext";
 import { blogService } from "../utils/api";
 import { readingTime } from "../utils/blog";
 import { useGoToSection } from "../utils/useGoToSection";
+import HeroScene from "./HeroScene";
 import Icon from "./Icon";
 
 const Hero = () => {
   const hero = usePortfolioData()?.hero;
   const goToSection = useGoToSection();
   const [latest, setLatest] = useState(null);
+  const [no3d, setNo3d] = useState(false);
+  const showCard = useCallback(() => setNo3d(true), []);
 
   useEffect(() => {
     blogService
@@ -20,8 +22,8 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="wrap pt-28 pb-16 lg:pt-44 lg:pb-24 grid lg:grid-cols-12 gap-x-8 gap-y-12">
-      <div className="lg:col-span-8">
+    <section className="wrap pt-28 pb-12 lg:pt-32 lg:pb-16 grid lg:grid-cols-12 gap-x-8 gap-y-6">
+      <div className="lg:col-span-7 lg:self-center">
         <h1 className="text-5xl sm:text-7xl xl:text-[92px] leading-[1.02] xl:leading-[1] tracking-[-0.032em]">
           {hero?.headline || "I build software, then write down why it works."}
         </h1>
@@ -33,11 +35,9 @@ const Hero = () => {
           <button type="button" className="btn" onClick={() => goToSection("work")}>
             See the work
           </button>
-          {latest && (
-            <Link to={`/blogs/${latest.slug}`} className="link justify-center">
-              Read the latest article
-            </Link>
-          )}
+          <Link to={latest ? `/blogs/${latest.slug}` : "/blogs"} className="link justify-center">
+            Read the latest article
+          </Link>
           {hero?.resumeUrl && (
             <a href={hero.resumeUrl} target="_blank" rel="noopener noreferrer" className="link justify-center">
               Résumé
@@ -46,13 +46,10 @@ const Hero = () => {
         </div>
       </div>
 
-      {latest && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
-          className="lg:col-span-4 lg:self-end"
-        >
+      {/* Without 3D, the latest article takes its place */}
+      <div className={`lg:col-span-5 ${no3d ? "lg:self-end" : ""}`}>
+        {!no3d && <HeroScene onFail={showCard} />}
+        {no3d && latest && (
           <Link
             to={`/blogs/${latest.slug}`}
             className="group block rounded-lg bg-accent text-accent-on p-6 sm:p-7"
@@ -66,8 +63,8 @@ const Hero = () => {
               <Icon name="arrow" className="w-5 h-5 transition-transform group-hover:translate-x-1" />
             </span>
           </Link>
-        </motion.div>
-      )}
+        )}
+      </div>
     </section>
   );
 };
