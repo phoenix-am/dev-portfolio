@@ -10,7 +10,10 @@ const Mail = () => <a href={`mailto:${EMAIL}`} className={LINK}>{EMAIL}</a>;
 
 const Page = ({ title, description, intro, updated, children }) => {
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // A link such as /privacy#whatsapp leads to that part
+    const part = document.getElementById(window.location.hash.slice(1));
+    if (part) part.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, []);
 
   return (
@@ -37,7 +40,7 @@ Page.propTypes = {
   children: PropTypes.node,
 };
 
-const Text = ({ children }) => <div className="prose article max-w-[42rem]">{children}</div>;
+const Text = ({ children }) => <div className="prose article max-w-[42rem] [&_h2]:scroll-mt-28">{children}</div>;
 
 Text.propTypes = { children: PropTypes.node };
 
@@ -213,14 +216,16 @@ export const PrivacyPage = () => (
 export const TermsPage = () => (
   <Page
     title="Terms"
-    description="The terms for using anmolmehta.dev and its admin panel."
-    intro="The rules for using this site and its admin panel."
-    updated="29 December 2026"
+    description="The terms for using anmolmehta.dev, its admin panel and Portfolio Builder, including WhatsApp."
+    intro="The rules for using this site and Portfolio Builder."
+    updated="30 December 2026"
   >
     <Text>
       <p>
-        These terms apply to anmolmehta.dev and admin.anmolmehta.dev, run by Anmol Mehta, a sole proprietorship in
-        Ahmedabad, Gujarat, India. By using the site, you accept them.
+        These terms apply to anmolmehta.dev, admin.anmolmehta.dev and Portfolio Builder, which is the dashboard at
+        app.anmolmehta.dev and the sites at sites.anmolmehta.dev. All are run by Anmol Mehta, a sole proprietorship in
+        Ahmedabad, Gujarat, India. In these terms, &ldquo;I&rdquo; means that business. By using any of them, you
+        accept these terms.
       </p>
 
       <h2>Using the site</h2>
@@ -237,9 +242,80 @@ export const TermsPage = () => (
 
       <h2>Accounts</h2>
       <p>
-        If you have an account on the admin panel, keep your sign-in details to yourself. What you write stays yours,
+        If you have an account on the admin panel or Portfolio Builder, keep your sign-in details to yourself. What you write stays yours,
         and you allow it to be stored, and shown on the site once it is published. An account that breaks these terms
         may be closed.
+      </p>
+
+      <h2 id="portfolio-builder">Portfolio Builder</h2>
+      <p>
+        Portfolio Builder lets you make your own site and answer WhatsApp messages from it. You have to be at least 18
+        to have an account. If you use it for a business, you confirm that you may act for that business.
+      </p>
+      <h3>Your site</h3>
+      <ul>
+        <li>What you publish is your responsibility. Only use texts, pictures and names that you have the right to use.</li>
+        <li>
+          Don&apos;t pretend to be someone else, and don&apos;t publish anything unlawful, hateful, sexual, misleading
+          or harmful.
+        </li>
+        <li>
+          Visitors may send you messages and comments. Use their details only to answer them, and follow the privacy
+          laws that apply to you.
+        </li>
+        <li>The AI writing tools make mistakes. Check what they write before you publish it.</li>
+      </ul>
+      <h3>Price and limits</h3>
+      <p>
+        Portfolio Builder is free at the moment. If that changes, I will tell you first, and you pay nothing unless you
+        agree to it. There are limits, such as how many projects, articles and images you can save and how often you can
+        use the AI tools. They can change.
+      </p>
+
+      <h2 id="whatsapp">WhatsApp</h2>
+      <p>If you connect a WhatsApp number to Portfolio Builder, these rules apply too:</p>
+      <ul>
+        <li>Only connect a number that belongs to you or your business.</li>
+        <li>
+          Follow Meta&apos;s rules, including the{" "}
+          <a href="https://business.whatsapp.com/policy" className={LINK} target="_blank" rel="noopener noreferrer">
+            WhatsApp Business Messaging Policy
+          </a>
+          . They also say what may not be sold or offered on WhatsApp.
+        </li>
+        <li>
+          Only write first to people who agreed to get messages from your business. Stop when someone asks you to. No
+          spam and no bought lists of numbers.
+        </li>
+        <li>
+          Tell people how you use their messages. You decide that, and I store the messages on your behalf, as the{" "}
+          <Link to="/privacy#whatsapp" className={LINK}>privacy policy</Link> describes.
+        </li>
+        <li>
+          Meta sets the prices for messages and bills your own payment method. Those costs are between you and Meta.
+        </li>
+        <li>Messages are deleted from Portfolio Builder 90 days after they were sent, so keep your own copy of what you need.</li>
+        <li>Don&apos;t rely on it for emergencies or anything else where a late message could harm someone.</li>
+      </ul>
+      <p>
+        WhatsApp belongs to Meta. Portfolio Builder is not run or endorsed by Meta, and Meta can limit or block a
+        number, change its rules or stop its service. I have no control over that.
+      </p>
+
+      <h2 id="ending">Suspending and ending an account</h2>
+      <p>
+        If you break these terms, or people complain about your messages, I may turn off WhatsApp for your site, suspend
+        the site or close the account. For the first two, the dashboard shows you the reason. If you think I got it
+        wrong, write to me. You can still ask me to delete everything.
+      </p>
+      <p>
+        You can stop at any time. To get a copy of your data or have your site or account deleted, email <Mail />{" "}
+        from the address you sign in with. After an account is deleted, a scrambled code with that month&apos;s usage
+        counts stays for 90 days, so that the limits can&apos;t be reset by coming back.
+      </p>
+      <p>
+        If I stop Portfolio Builder for good, I will tell account holders by email at least 30 days before, so that they
+        can save their data.
       </p>
 
       <h2>Client work</h2>
@@ -250,9 +326,10 @@ export const TermsPage = () => (
 
       <h2>No guarantees</h2>
       <p>
-        The site and its articles are provided as they are. Articles are general information, so check that they fit
+        The site, its articles and Portfolio Builder are provided as they are. Portfolio Builder may be unavailable at
+        times, change or lose data, so keep your own copy of anything important. Articles are general information, so check that they fit
         your case before relying on them. As far as the law allows, Anmol Mehta isn&apos;t liable for losses that come
-        from using the site.
+        from using them.
       </p>
 
       <h2>Law</h2>
