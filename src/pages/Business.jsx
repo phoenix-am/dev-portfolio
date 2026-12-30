@@ -115,6 +115,11 @@ export const PrivacyPage = () => (
         Messages, comments, views and likes are stored as described above, for the owner of that site. The owner sees
         what you send and decides how to use it.
       </p>
+      <p>
+        I also count how many visits each site gets per day. So that the same visitor isn&apos;t counted again and
+        again, a scrambled code made from the IP address is kept for about a day. The daily count itself says nothing
+        about who visited.
+      </p>
       <h3>In your browser</h3>
       <p>
         The site remembers whether you chose the light or dark theme. The admin panel and the Portfolio Builder
