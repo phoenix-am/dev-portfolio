@@ -4,7 +4,6 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 
 const EMAIL = "hello@anmolmehta.dev";
-const UPDATED = "29 December 2026";
 const LINK = "text-primary underline underline-offset-4";
 
 const Mail = () => <a href={`mailto:${EMAIL}`} className={LINK}>{EMAIL}</a>;
@@ -23,7 +22,7 @@ const Page = ({ title, description, intro, updated, children }) => {
       <header className="mb-10 lg:mb-14">
         <h1 className="text-5xl lg:text-[80px] leading-none tracking-[-0.04em]">{title}</h1>
         <p className="mt-5 max-w-xl text-lg lg:text-xl leading-relaxed text-text-secondary">{intro}</p>
-        {updated && <p className="mt-4 text-[15px] text-text-secondary">Last updated {UPDATED}</p>}
+        {updated && <p className="mt-4 text-[15px] text-text-secondary">Last updated {updated}</p>}
       </header>
       {children}
     </div>
@@ -34,7 +33,7 @@ Page.propTypes = {
   title: PropTypes.string.isRequired,
   description: PropTypes.string.isRequired,
   intro: PropTypes.string.isRequired,
-  updated: PropTypes.bool,
+  updated: PropTypes.string,
   children: PropTypes.node,
 };
 
@@ -74,14 +73,15 @@ export const ContactPage = () => (
 export const PrivacyPage = () => (
   <Page
     title="Privacy policy"
-    description="What data anmolmehta.dev collects, why, who handles it and how to have it deleted."
-    intro="What this site collects, why, and how to have it deleted."
-    updated
+    description="What data anmolmehta.dev and Portfolio Builder collect, why, who handles it and how to have it deleted."
+    intro="What this site and Portfolio Builder collect, why, and how to have it deleted."
+    updated="30 December 2026"
   >
     <Text>
       <p>
-        This policy covers anmolmehta.dev and admin.anmolmehta.dev. Both are run by Anmol Mehta, a sole
-        proprietorship in Ahmedabad, Gujarat, India. In this policy, &ldquo;I&rdquo; means that business.
+        This policy covers anmolmehta.dev, admin.anmolmehta.dev and Portfolio Builder, which is the dashboard at
+        app.anmolmehta.dev and the sites at sites.anmolmehta.dev. All are run by Anmol Mehta, a sole proprietorship
+        in Ahmedabad, Gujarat, India. In this policy, &ldquo;I&rdquo; means that business.
       </p>
 
       <h2>What is collected</h2>
@@ -101,18 +101,57 @@ export const PrivacyPage = () => (
         <li>Your recent sign-ins: the time, the method, and the browser and device type.</li>
         <li>The articles, projects and images you save.</li>
       </ul>
+      <h3>When you have an account on Portfolio Builder</h3>
+      <ul>
+        <li>The name, email address and account ID that Google shares when you sign in.</li>
+        <li>Your recent sign-ins: the time, the method, and the browser and device type.</li>
+        <li>Your site, with the texts, projects, articles and images you save.</li>
+      </ul>
+      <h3>When you visit a site made with Portfolio Builder</h3>
+      <p>
+        Messages, comments, views and likes are stored as described above, for the owner of that site. The owner sees
+        what you send and decides how to use it.
+      </p>
       <h3>In your browser</h3>
       <p>
-        The site remembers whether you chose the light or dark theme. The admin panel also keeps you signed in. I
-        don&apos;t use advertising or analytics trackers.
+        The site remembers whether you chose the light or dark theme. The admin panel and the Portfolio Builder
+        dashboard also keep you signed in. I don&apos;t use advertising or analytics trackers.
+      </p>
+
+      <h2 id="whatsapp">WhatsApp</h2>
+      <p>
+        A Portfolio Builder customer can connect their own WhatsApp Business number, and then read and answer its
+        messages in the dashboard.
+      </p>
+      <h3>When you connect a number</h3>
+      <p>
+        I store the number, its display name, the IDs of the WhatsApp account and an access key from Meta. The key is
+        encrypted. I use it only to receive and send your messages and manage your message templates. I never see your
+        Facebook password, and I don&apos;t store your WhatsApp PIN.
+      </p>
+      <h3>When you write to a connected number</h3>
+      <p>
+        I store your phone number or WhatsApp ID, your WhatsApp profile name, and the text, time and delivery status of
+        the messages in the chat. Photos, voice notes and files are not stored, only their captions and that one was sent.
+      </p>
+      <p>
+        The business you wrote to decides how your messages are used. I store them on its behalf so that it can answer
+        you. I don&apos;t use WhatsApp messages for advertising or to train AI, and I don&apos;t share them with
+        anyone except the companies below that make the service work.
       </p>
 
       <h2>Who else handles it</h2>
       <p>I never sell your data. These companies process it so that the site can work:</p>
       <ul>
         <li><strong>Cloudflare</strong> delivers the site and forwards email.</li>
-        <li><strong>Render</strong> runs the server.</li>
-        <li><strong>Supabase</strong> stores the database.</li>
+        <li><strong>Render</strong> runs the server of this site and the admin panel.</li>
+        <li>
+          <strong>Amazon Web Services</strong> runs the server of Portfolio Builder, in Mumbai, India.
+        </li>
+        <li>
+          <strong>Supabase</strong> stores the databases. The one of Portfolio Builder is in Mumbai, India.
+        </li>
+        <li><strong>Meta</strong> runs WhatsApp and carries its messages.</li>
         <li>
           <strong>Google</strong> provides fonts, sign-in and the email inbox. Its Gemini service handles text when an
           account holder uses the AI writing tools.
@@ -128,14 +167,31 @@ export const PrivacyPage = () => (
 
       <h2>How long it is kept</h2>
       <p>
-        I keep messages, accounts and article records until they are no longer needed, or until you ask me to delete
-        them.
+        I keep messages from the contact form, accounts and article records until they are no longer needed, or until
+        you ask me to delete them.
       </p>
+      <p>WhatsApp is different:</p>
+      <ul>
+        <li>Each message is deleted 90 days after it was sent.</li>
+        <li>
+          The name and number in a chat stay until the business disconnects its number or someone asks me to delete
+          them.
+        </li>
+        <li>
+          When a business disconnects its number or its account is deleted, the access key, chats and messages are
+          deleted at once.
+        </li>
+      </ul>
 
       <h2 id="delete">See, correct or delete your data</h2>
       <p>
         Email <Mail /> from the address you used, and say what you would like to see, correct or delete. I will answer
         within 30 days. To have an IP address removed, include it in your message.
+      </p>
+      <p>
+        For WhatsApp messages, send me your phone number and the name of the business you wrote to. You can also ask that
+        business directly. To delete a connected number yourself, open WhatsApp in the Portfolio Builder dashboard and
+        choose Disconnect. This doesn&apos;t delete the messages on anyone&apos;s phone.
       </p>
       <p>You can write to the same address with a complaint about how your data was handled.</p>
 
@@ -159,7 +215,7 @@ export const TermsPage = () => (
     title="Terms"
     description="The terms for using anmolmehta.dev and its admin panel."
     intro="The rules for using this site and its admin panel."
-    updated
+    updated="29 December 2026"
   >
     <Text>
       <p>
